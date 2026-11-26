@@ -87,7 +87,14 @@
   ],
 
   "shaders": [
-    "shaders/shine_fs"
+    {
+      "id": "player",
+      "resource": "shaders/player_fs"
+    },
+    {
+      "id": "shine",
+      "resource": "shaders/shine_fs"
+    }
   ],
 
   "styles": [

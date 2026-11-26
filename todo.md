@@ -1,6 +1,5 @@
 # Next
 
-- Use a shader to derive the color of the players.
 - Swamps.
 
 # Nice to have

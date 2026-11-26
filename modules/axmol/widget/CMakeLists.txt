@@ -14,6 +14,7 @@ add_library(bim_axmol_widget
   main/src/bim/axmol/widget/merge_named_node_groups.cpp
   main/src/bim/axmol/widget/register_widgets.cpp
   main/src/bim/axmol/widget/set_node_parents.cpp
+  main/src/bim/axmol/widget/shader_catalog.cpp
 
   main/src/bim/axmol/widget/animation/animation.cpp
   main/src/bim/axmol/widget/animation/animation_cache.cpp

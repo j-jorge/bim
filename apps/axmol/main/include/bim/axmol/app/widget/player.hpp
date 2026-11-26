@@ -7,6 +7,7 @@
 #include <bim/game/animation/animation_id.hpp>
 
 #include <axmol/2d/Node.h>
+#include <axmol/renderer/backend/Types.h>
 
 #include <cstdint>
 #include <unordered_map>
@@ -21,6 +22,11 @@ namespace bim::game
 {
   struct animation_state;
   struct player_animations;
+}
+
+namespace ax::backend
+{
+  class ProgramState;
 }
 
 namespace bim::axmol::app
@@ -56,6 +62,9 @@ namespace bim::axmol::app
     bim_declare_controls_struct(controls, m_controls, 1);
 
     const iscool::style::declaration& m_style_bounds;
+
+    ax::backend::ProgramState* m_program_state;
+    const ax::backend::UniformLocation m_blue_cyan_uniform;
 
     animation_map m_animations;
     animation_map m_shield_animations;

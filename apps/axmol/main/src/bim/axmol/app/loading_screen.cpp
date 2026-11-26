@@ -9,6 +9,7 @@
 #include <bim/axmol/widget/apply_bounds.hpp>
 #include <bim/axmol/widget/context.hpp>
 #include <bim/axmol/widget/font_catalog.hpp>
+#include <bim/axmol/widget/shader_catalog.hpp>
 
 #include <bim/app/preference/user_language.hpp>
 
@@ -201,12 +202,11 @@ void bim::axmol::app::loading_screen::load_shaders()
 {
   ZoneScoped;
 
-  ax::backend::ProgramManager& manager =
-      *ax::backend::ProgramManager::getInstance();
+  bim::axmol::widget::shader_catalog& shaders =
+      m_context.get_widget_context()->shaders;
 
   for (const Json::Value& r : m_resources["shaders"])
-    manager.registerCustomProgram(ax::positionTextureColor_vert, r.asString(),
-                                  ax::VertexLayoutType::Sprite);
+    shaders.load(r["id"].asString(), r["resource"].asString());
 }
 
 void bim::axmol::app::loading_screen::load_styles()

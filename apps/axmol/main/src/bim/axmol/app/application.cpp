@@ -23,6 +23,7 @@
 #include <bim/axmol/widget/dynamic_factory.hpp>
 #include <bim/axmol/widget/font_catalog.hpp>
 #include <bim/axmol/widget/register_widgets.hpp>
+#include <bim/axmol/widget/shader_catalog.hpp>
 
 #include <bim/axmol/ref_ptr.impl.hpp>
 
@@ -156,6 +157,7 @@ private:
   std::unique_ptr<bim::axmol::input::flow> m_input_flow;
 
   bim::axmol::widget::font_catalog m_font_catalog;
+  bim::axmol::widget::shader_catalog m_shader_catalog;
   std::unique_ptr<bim::axmol::widget::context> m_widget_context;
 };
 
@@ -453,7 +455,7 @@ void bim::axmol::app::detail::session_systems::start_widgets()
       m_application.m_persistent_systems->m_style_cache,
       m_application.m_persistent_systems->m_widget_factory,
       m_application.m_persistent_systems->m_action_factory, m_font_catalog,
-      bim::axmol::display::device_scale(1080, 2220));
+      m_shader_catalog, bim::axmol::display::device_scale(1080, 2220));
 
   m_application.m_context.set_widget_context(m_widget_context.get());
 }

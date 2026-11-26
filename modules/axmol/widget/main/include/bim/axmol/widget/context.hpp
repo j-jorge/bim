@@ -23,6 +23,7 @@ namespace bim::axmol
   {
     class dynamic_factory;
     class font_catalog;
+    class shader_catalog;
 
     class context
     {
@@ -33,6 +34,7 @@ namespace bim::axmol
       const bim::axmol::action::dynamic_factory& action_factory;
 
       font_catalog& fonts;
+      shader_catalog& shaders;
 
       /**
        * Scale factor to apply to the widgets to stretch them from the design

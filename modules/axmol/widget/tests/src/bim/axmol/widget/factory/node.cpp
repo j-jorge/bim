@@ -4,6 +4,7 @@
 #include <bim/axmol/widget/context.hpp>
 #include <bim/axmol/widget/dynamic_factory.hpp>
 #include <bim/axmol/widget/font_catalog.hpp>
+#include <bim/axmol/widget/shader_catalog.hpp>
 
 #include <bim/axmol/action/dynamic_factory.hpp>
 
@@ -24,11 +25,13 @@ TEST(bim_axmol_widget_factory_node, factory)
   const bim::axmol::widget::dynamic_factory widget_factory;
   const bim::axmol::action::dynamic_factory action_factory;
   bim::axmol::widget::font_catalog fonts;
+  bim::axmol::widget::shader_catalog shaders;
   const bim::axmol::widget::context context{ .colors = colors,
                                              .style_cache = style_cache,
                                              .factory = widget_factory,
                                              .action_factory = action_factory,
-                                             .fonts = fonts };
+                                             .fonts = fonts,
+                                             .shaders = shaders };
 
   iscool::style::declaration style;
   style.set_number("anchor-point.x", 0.1);

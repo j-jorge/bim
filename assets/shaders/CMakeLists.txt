@@ -1,4 +1,4 @@
-foreach(shader shine.frag)
+foreach(shader player.frag shine.frag)
   set(source_shaders ${source_shaders} ${CMAKE_CURRENT_LIST_DIR}/${shader})
   get_filename_component(generated_shader ${shader} NAME_WE)
   set(generated_shader ${generated_shader}_fs)

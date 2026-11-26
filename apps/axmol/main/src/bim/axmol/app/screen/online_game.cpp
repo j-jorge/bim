@@ -14,6 +14,7 @@
 #include <bim/axmol/widget/hide_while_visible.hpp>
 #include <bim/axmol/widget/merge_named_node_groups.hpp>
 #include <bim/axmol/widget/named_node_group.hpp>
+#include <bim/axmol/widget/shader_catalog.hpp>
 #include <bim/axmol/widget/ui/button.hpp>
 #include <bim/axmol/widget/ui/peephole.hpp>
 #include <bim/axmol/widget/ui/soft_pad.hpp>
@@ -310,8 +311,7 @@ bim::axmol::app::online_game::online_game(
                  *style.get_declaration("wall"), *m_controls->arena);
 
   ax::backend::Program* const shine =
-      ax::backend::ProgramManager::getInstance()->loadProgram(
-          ax::positionTextureColor_vert, "shaders/shine_fs");
+      m_context.get_widget_context()->shaders.find("shine");
 
   create_power_up_shader(m_bomb_power_ups, *shine);
   create_power_up_shader(m_flame_power_ups, *shine);
