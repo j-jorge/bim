@@ -3,6 +3,8 @@ name: Configure, build, test.
 
 on:
   push:
+    branches-ignore:
+      - master
   pull_request:
 
 concurrency:

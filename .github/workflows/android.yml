@@ -3,6 +3,8 @@ name: Android
 
 on:
   push:
+    branches-ignore:
+      - master
   pull_request:
 
 concurrency:

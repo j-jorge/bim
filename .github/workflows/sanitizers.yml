@@ -3,6 +3,8 @@ name: Sanitizers
 
 on:
   push:
+    branches-ignore:
+      - master
   pull_request:
 
 concurrency:
