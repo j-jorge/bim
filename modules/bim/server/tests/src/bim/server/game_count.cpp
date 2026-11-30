@@ -6,6 +6,8 @@
 
 #include <bim/server/tests/new_test_config.hpp>
 
+#include <bim/testing/sanitizers.hpp>
+
 #include <gtest/gtest.h>
 
 TEST(game_count_test, game_started_and_game_over)
@@ -74,10 +76,8 @@ TEST(game_count_test, game_started_and_game_over)
 
 TEST(game_count_test, game_dropped)
 {
-#if __SANITIZE_ADDRESS__ || __has_feature(address_sanitizer)
-  if (std::getenv("CI"))
+  if (bim::testing::is_running_on_ci_with_asan())
     GTEST_SKIP() << "This test is flaky when ASan is enabled.";
-#endif
 
   bim::server::config config = bim::server::tests::new_test_config();
   config.game_service_clean_up_interval = std::chrono::seconds(10);

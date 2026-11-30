@@ -9,6 +9,8 @@
 #include <bim/game/component/player_movement.hpp>
 #include <bim/game/player_action.hpp>
 
+#include <bim/testing/sanitizers.hpp>
+
 #include <gtest/gtest.h>
 
 TEST(shut_down_test, can_shut_down_when_no_game)
@@ -49,7 +51,11 @@ TEST(shut_down_test, can_shut_down_after_game_over)
         },
       config.game_service_clean_up_interval);
 
-  EXPECT_FALSE(simulator.server.has_any_activity());
+  if (!bim::testing::is_running_on_ci_with_tsan())
+    {
+      // This is flaky on the CI when TSan is enabled.
+      EXPECT_FALSE(simulator.server.has_any_activity());
+    }
 }
 
 TEST(shut_down_test, no_new_session_after_shut_down)

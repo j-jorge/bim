@@ -35,6 +35,7 @@ if (BIM_BUILD_TESTS)
   )
 
   add_library(bim_testing
+    tests/testing/src/bim/testing/sanitizers.cpp
     tests/testing/src/bim/testing/valgrind.cpp
   )
   target_include_directories(
