@@ -12,6 +12,7 @@
 #include <bim/game/contest.hpp>
 #include <bim/game/contest_result.hpp>
 #include <bim/game/contest_timeline_writer.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/kick_event.hpp>
 #include <bim/game/player_action.hpp>
 
@@ -34,6 +35,7 @@ TEST(bim_game_contest_timeline, write_and_read)
     .arena_width = 5,
     .arena_height = 7
   };
+  const bim::game::context context;
   const bim::game::per_player_array<bool> original_bot = { true, true, false,
                                                            true };
 
@@ -42,7 +44,7 @@ TEST(bim_game_contest_timeline, write_and_read)
 
   char buffer[4096];
   {
-    bim::game::contest contest(original_fingerprint);
+    bim::game::contest contest(context, original_fingerprint);
 
     std::FILE* const f = fmemopen(buffer, sizeof(buffer), "w");
     bim::game::contest_timeline_writer writer(f, original_fingerprint,
@@ -177,7 +179,7 @@ TEST(bim_game_contest_timeline, write_and_read)
   EXPECT_EQ(original_fingerprint.arena_height,
             timeline.fingerprint().arena_height);
 
-  bim::game::contest contest(timeline.fingerprint());
+  bim::game::contest contest(context, timeline.fingerprint());
 
   for (int i = 0; i != tick_count; ++i)
     {
@@ -245,6 +247,7 @@ TEST(bim_game_contest_timeline, kick_event)
     .arena_width = 5,
     .arena_height = 7
   };
+  const bim::game::context context;
   const bim::game::per_player_array<bool> original_bot = { false, false, true,
                                                            false };
 
@@ -253,7 +256,7 @@ TEST(bim_game_contest_timeline, kick_event)
 
   char buffer[4096];
   {
-    bim::game::contest contest(original_fingerprint);
+    bim::game::contest contest(context, original_fingerprint);
 
     std::FILE* const f = fmemopen(buffer, sizeof(buffer), "w");
     bim::game::contest_timeline_writer writer(f, original_fingerprint,
@@ -345,7 +348,7 @@ TEST(bim_game_contest_timeline, kick_event)
   EXPECT_EQ(original_fingerprint.arena_height,
             timeline.fingerprint().arena_height);
 
-  bim::game::contest contest(timeline.fingerprint());
+  bim::game::contest contest(context, timeline.fingerprint());
 
   bim::game::contest_result contest_result;
 
@@ -375,6 +378,7 @@ TEST(bim_game_contest_timeline, three_players_dead_or_kicked)
     .arena_width = 5,
     .arena_height = 7
   };
+  const bim::game::context context;
   const bim::game::per_player_array<bool> original_bot = { false, true, false,
                                                            false };
 
@@ -383,7 +387,7 @@ TEST(bim_game_contest_timeline, three_players_dead_or_kicked)
 
   char buffer[4096];
   {
-    bim::game::contest contest(original_fingerprint);
+    bim::game::contest contest(context, original_fingerprint);
 
     std::FILE* const f = fmemopen(buffer, sizeof(buffer), "w");
     bim::game::contest_timeline_writer writer(f, original_fingerprint,
@@ -494,7 +498,7 @@ TEST(bim_game_contest_timeline, three_players_dead_or_kicked)
   EXPECT_EQ(original_fingerprint.arena_height,
             timeline.fingerprint().arena_height);
 
-  bim::game::contest contest(timeline.fingerprint());
+  bim::game::contest contest(context, timeline.fingerprint());
 
   bim::game::contest_result contest_result;
 

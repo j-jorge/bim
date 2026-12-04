@@ -8,6 +8,7 @@
 #include <bim/game/contest.hpp>
 #include <bim/game/contest_fingerprint.hpp>
 #include <bim/game/contest_result.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/feature_flags.hpp>
 #include <bim/game/feature_flags_string.hpp>
 #include <bim/game/player_action.hpp>
@@ -80,7 +81,8 @@ TEST_P(bim_game_bot_test, think)
     .arena_height = bim::game::g_default_arena_height
   };
 
-  bim::game::contest contest(fingerprint);
+  const bim::game::context context;
+  bim::game::contest contest(context, fingerprint);
   std::vector<bim::game::bot> bots;
   bots.reserve(player_count);
 

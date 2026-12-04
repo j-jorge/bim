@@ -9,7 +9,6 @@
 #include <bim/game/component/solid.hpp>
 #include <bim/game/context/context.hpp>
 #include <bim/game/context/crate_animations.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/crate.hpp>
 #include <bim/game/system/animator.hpp>
@@ -21,8 +20,6 @@
 TEST(update_crates, burning)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
 

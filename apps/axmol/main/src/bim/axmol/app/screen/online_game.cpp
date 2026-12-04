@@ -65,7 +65,6 @@
 #include <bim/game/context/context.hpp>
 #include <bim/game/context/crate_animations.hpp>
 #include <bim/game/context/flame_animations.hpp>
-#include <bim/game/context/player_animations.hpp>
 #include <bim/game/context/smoke_animations.hpp>
 #include <bim/game/level_generation.hpp>
 #include <bim/game/player_action.hpp>
@@ -139,6 +138,7 @@ struct bim::axmol::app::online_game::fence
 bim::axmol::app::online_game::online_game(
     const context& context, const iscool::style::declaration& style)
   : m_context(context)
+  , m_game_context(new bim::game::context())
   , m_controls(*context.get_widget_context(),
                *style.get_declaration("widgets"))
   , m_keyboard_gamepad(ax::EventKeyboard::KeyCode::KEY_UP_ARROW,
@@ -388,7 +388,8 @@ void bim::axmol::app::online_game::displaying(
       m_context.get_widget_context()->style_cache, m_controls->all_nodes,
       *m_style_player[event.player_index]);
 
-  m_contest = std::make_unique<bim::game::contest>(event.fingerprint);
+  m_contest =
+      std::make_unique<bim::game::contest>(*m_game_context, event.fingerprint);
   m_game_channel = std::make_unique<iscool::net::message_channel>(
       m_context.get_session_handler()->message_stream(),
       m_context.get_session_handler()->session_id(), event.channel);

@@ -13,7 +13,6 @@
 #include <bim/game/component/shield.hpp>
 #include <bim/game/constant/flame_duration.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/factory/flame.hpp>
 #include <bim/game/factory/player.hpp>
@@ -29,8 +28,6 @@
 TEST(bim_game_update_shields, save_player_from_first_hit)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   const int arena_width = 3;
   const int arena_height = 3;

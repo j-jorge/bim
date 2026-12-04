@@ -19,6 +19,11 @@
 #include <optional>
 #include <random>
 
+namespace bim::game
+{
+  class context;
+}
+
 namespace bim::net
 {
   class game_update_from_client;
@@ -95,6 +100,7 @@ namespace bim::server
     void clean_up(iscool::net::channel_id channel, const game& g);
 
   private:
+    const std::unique_ptr<const bim::game::context> m_game_context;
     iscool::net::message_stream m_message_stream;
     iscool::net::channel_id m_next_game_channel;
     game_map m_games;

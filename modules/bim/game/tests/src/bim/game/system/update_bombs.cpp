@@ -3,12 +3,6 @@
 
 #include <bim/game/arena.hpp>
 #include <bim/game/cell_edge.hpp>
-#include <bim/game/constant/flame_duration.hpp>
-#include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
-#include <bim/game/context/player_animations.hpp>
-#include <bim/game/entity_world_map.hpp>
-
 #include <bim/game/component/bomb.hpp>
 #include <bim/game/component/burning.hpp>
 #include <bim/game/component/dead.hpp>
@@ -16,8 +10,10 @@
 #include <bim/game/component/flame_direction.hpp>
 #include <bim/game/component/position_on_grid.hpp>
 #include <bim/game/component/timer.hpp>
+#include <bim/game/constant/flame_duration.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
+#include <bim/game/context/player_animations.hpp>
+#include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/bomb.hpp>
 #include <bim/game/factory/crate.hpp>
 #include <bim/game/factory/flame.hpp>
@@ -82,8 +78,6 @@ TEST(update_bombs, delay)
 TEST(update_bombs, explode_strength_2)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 3);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -113,8 +107,6 @@ TEST(update_bombs, explode_strength_2)
 TEST(update_bombs, explode_strength_5)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(11, 11);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -146,8 +138,6 @@ TEST(update_bombs, explode_strength_5)
 TEST(update_bombs, stop_at_old_bomb)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(11, 11);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -199,8 +189,6 @@ TEST(update_bombs, stop_at_old_bomb)
 TEST(update_bombs, chain_reaction)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(8, 7);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -310,8 +298,6 @@ TEST(update_bombs, chain_reaction)
 TEST(update_bombs, flame_intersections_simultaneous)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(9, 7);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -364,8 +350,6 @@ TEST(update_bombs, flame_intersections_simultaneous)
 TEST(update_bombs, flame_intersections_sequential)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(9, 7);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -443,8 +427,6 @@ TEST(update_bombs, flame_intersections_sequential)
 TEST(update_bombs, burning_crates)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(6, 6);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -475,8 +457,6 @@ TEST(update_bombs, burning_crates)
 TEST(update_bombs, a_bomb_in_a_flame_explodes)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(6, 6);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -507,8 +487,6 @@ TEST(update_bombs, a_bomb_in_a_flame_explodes)
 TEST(update_bombs, flames_go_through_players)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 5);
 
@@ -548,8 +526,6 @@ TEST(update_bombs, flames_go_through_players)
 TEST(update_bombs, flames_go_through_fences)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 5);
   arena.add_fence(1, 2, bim::game::cell_edge::left);

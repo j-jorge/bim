@@ -10,7 +10,6 @@
 - Stress-test application to launch many clients connecting to the
   business server and playing games in loops.
 - Compute the client's ping on the server, use it to handle disconnections.
-- Move the context out of the contest. It's the same for every contest.
 - Why does --console-log on server-tests only works for the first test?
 - Opt-in for the console-log in Android builds.
 - Room full for named games?
