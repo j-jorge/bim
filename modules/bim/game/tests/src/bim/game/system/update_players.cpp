@@ -11,7 +11,6 @@
 #include <bim/game/component/position_on_grid.hpp>
 #include <bim/game/constant/flame_duration.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/factory/flame.hpp>
 #include <bim/game/factory/player.hpp>
@@ -26,8 +25,6 @@
 TEST(bim_game_update_players, death_on_flame_collision)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   const int arena_width = 3;
   const int arena_height = 3;
@@ -69,8 +66,6 @@ TEST(bim_game_update_players, death_on_flame_collision)
 TEST(bim_game_update_players, death_of_multiple_players_on_same_flame)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   const int arena_width = 3;
   const int arena_height = 3;

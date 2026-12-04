@@ -11,6 +11,7 @@
 #include <bim/game/component/shield_power_up_spawner.hpp>
 #include <bim/game/constant/default_arena_size.hpp>
 #include <bim/game/contest_fingerprint.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/feature_flags.hpp>
 #include <bim/game/level_generation.hpp>
 
@@ -119,12 +120,13 @@ void bim_game_contest_power_up_distribution::run_test(
                                                  .arena_width = arena_width,
                                                  .arena_height =
                                                      arena_height };
+  const bim::game::context context;
 
   // Get the basic structure of the level: count in usable_cells all the
   // cells that are not occupied by a static wall or the player, nor are
   // located near the players.
   {
-    const bim::game::contest contest(fingerprint);
+    const bim::game::contest contest(context, fingerprint);
     const bim::game::arena& arena = contest.arena();
 
     for (int y = 0; y != arena_height; ++y)
@@ -163,7 +165,7 @@ void bim_game_contest_power_up_distribution::run_test(
   for (std::size_t i = 0; i != iterations; ++i)
     {
       fingerprint.seed = i;
-      const bim::game::contest contest(fingerprint);
+      const bim::game::contest contest(context, fingerprint);
       bim::table_2d<bool> usable_cells(usable_cells_ref);
       const bim::game::arena& arena = contest.arena();
 

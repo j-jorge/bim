@@ -28,6 +28,7 @@ namespace bim
   namespace game
   {
     class contest;
+    class context;
     struct player_action;
   }
 
@@ -62,6 +63,9 @@ namespace bim::server::tests
     void leave_game();
 
     void set_action(const bim::game::player_action& action);
+
+  private:
+    const std::unique_ptr<const bim::game::context> m_game_context;
 
   public:
     std::optional<iscool::net::session_id> session;

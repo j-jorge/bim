@@ -15,7 +15,6 @@
 #include <bim/game/component/timer.hpp>
 #include <bim/game/constant/player_steps_per_cell.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/bomb.hpp>
@@ -99,7 +98,6 @@ bim_game_apply_player_action_test::bim_game_apply_player_action_test()
   : m_arena(5, 5)
   , m_entity_map(m_arena.width(), m_arena.height())
 {
-  bim::game::fill_context(m_context);
   m_player_animations = m_context.get<const bim::game::player_animations>();
 
   /*
@@ -1072,8 +1070,6 @@ TEST_F(bim_game_apply_player_action_test, cannot_drop_bomb_on_existing_bomb)
 TEST(bim_game_apply_player_action, cannot_walk_through_bombs)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 5);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -1220,8 +1216,6 @@ TEST(bim_game_apply_player_action, cannot_walk_through_bombs)
 TEST(bim_game_apply_player_action, cannot_walk_through_crates)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   const bim::game::arena arena(5, 5);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -1327,8 +1321,6 @@ TEST(bim_game_apply_player_action, cannot_walk_through_crates)
 TEST(bim_game_apply_player_action, cannot_walk_through_fences_from_outside)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 5);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -1408,8 +1400,6 @@ TEST(bim_game_apply_player_action, cannot_walk_through_fences_from_outside)
 TEST(bim_game_apply_player_action, cannot_walk_through_fences_from_inside)
 {
   bim::game::context context;
-  bim::game::fill_context(context);
-
   entt::registry registry;
   bim::game::arena arena(5, 5);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());

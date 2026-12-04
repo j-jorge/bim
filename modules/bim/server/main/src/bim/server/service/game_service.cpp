@@ -28,6 +28,7 @@
 #include <bim/game/constant/max_player_count.hpp>
 #include <bim/game/contest.hpp>
 #include <bim/game/contest_result.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/game_state_checksum.hpp>
 #include <bim/game/kick_event.hpp>
 #include <bim/game/player_action.hpp>
@@ -132,8 +133,8 @@ struct bim::server::game_service::game
   */
 
 public:
-  game(std::uint8_t player_count, std::uint64_t seed,
-       bim::game::feature_flags features,
+  game(const bim::game::context& game_context, std::uint8_t player_count,
+       std::uint64_t seed, bim::game::feature_flags features,
        const bim::game::per_player_array<iscool::net::session_id>& sessions,
        std::optional<std::uint8_t> bot_index)
     : seed(seed)
@@ -143,7 +144,8 @@ public:
     , simulation_tick(0)
     , completed_tick_count_all(0)
     , contest_result(bim::game::contest_result::create_still_running())
-    , contest({ .seed = seed,
+    , contest(game_context,
+              { .seed = seed,
                 .features = features,
                 .player_count = player_count,
                 .crate_probability = bim::game::g_default_crate_probability,
@@ -422,7 +424,8 @@ bim::server::game_service::game_service(const config& config,
                                         iscool::net::socket_stream& socket,
                                         session_service& session,
                                         statistics_service& statistics)
-  : m_message_stream(socket)
+  : m_game_context(new bim::game::context())
+  , m_message_stream(socket)
   , m_next_game_channel(1)
   , m_random(config.random_seed)
   , m_clean_up_interval(config.game_service_clean_up_interval)
@@ -533,8 +536,9 @@ bim::server::game_info bim::server::game_service::new_game(
   game& game =
       m_games
           .emplace(std::piecewise_construct, std::forward_as_tuple(channel),
-                   std::forward_as_tuple(player_count, m_random(), features,
-                                         final_sessions, bot_index))
+                   std::forward_as_tuple(*m_game_context, player_count,
+                                         m_random(), features, final_sessions,
+                                         bot_index))
           .first->second;
 
   for (int i = 0; i != player_count; ++i)

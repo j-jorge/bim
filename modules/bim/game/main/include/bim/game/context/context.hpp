@@ -16,6 +16,8 @@ namespace bim::game
   class context
   {
   public:
+    context();
+
     template <typename T, typename... Args>
     [[nodiscard]] T& create(Args&&... args)
     {

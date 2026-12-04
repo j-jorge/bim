@@ -4,7 +4,6 @@
 #include <bim/game/component/animation_state.hpp>
 #include <bim/game/component/invisibility_state.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/invisibility_state.hpp>
@@ -18,9 +17,7 @@
 
 TEST(update_invisibility_state, expire)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   const int x = 1;
@@ -44,9 +41,7 @@ TEST(update_invisibility_state, expire)
 
 TEST(update_invisibility_state, dead_player_becomes_visible)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   const int x = 1;

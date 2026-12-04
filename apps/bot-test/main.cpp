@@ -8,6 +8,7 @@
 #include <bim/game/contest_fingerprint.hpp>
 #include <bim/game/contest_result.hpp>
 #include <bim/game/contest_timeline_writer.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/dump_arena.hpp>
 #include <bim/game/feature_flags_string.hpp>
 #include <bim/game/player_action.hpp>
@@ -240,7 +241,8 @@ int main(int argc, char* argv[])
     bots.emplace_back(i, fingerprint.arena_width, fingerprint.arena_height,
                       options.seed + i);
 
-  bim::game::contest contest(fingerprint);
+  const bim::game::context context;
+  bim::game::contest contest(context, fingerprint);
 
   std::FILE* const output_file =
       (options.output_file == "-")

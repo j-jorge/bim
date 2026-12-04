@@ -13,7 +13,6 @@
 #include <bim/game/component/timer.hpp>
 #include <bim/game/component/wall.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/factory/bomb.hpp>
 #include <bim/game/factory/falling_block.hpp>
@@ -62,9 +61,7 @@ TEST(bim_game_update_falling_blocks, inserts_wall)
 
 TEST(bim_game_update_falling_blocks, triggers_the_bombs)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::arena arena(3, 3);
   bim::game::entity_world_map entity_map(arena.width(), arena.height());
@@ -133,9 +130,7 @@ TEST(bim_game_update_falling_blocks, triggers_the_bombs)
 
 TEST(bim_game_update_falling_blocks, kills_the_players)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
 

@@ -9,7 +9,6 @@
 #include <bim/game/contest_fingerprint.hpp>
 #include <bim/game/contest_result.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/context/player_animations.hpp>
 #include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/arena_reduction.hpp>
@@ -157,18 +156,17 @@ static void add_fog_of_war(entt::registry& registry, std::uint8_t player_count,
                        std::span(excluded.begin(), excluded_cell_count));
 }
 
-bim::game::contest::contest(const contest_fingerprint& fingerprint)
-  : m_registry(new entt::registry())
-  , m_context(new bim::game::context())
+bim::game::contest::contest(const bim::game::context& context,
+                            const contest_fingerprint& fingerprint)
+  : m_context(context)
+  , m_registry(new entt::registry())
   , m_arena(new bim::game::arena(fingerprint.arena_width,
                                  fingerprint.arena_height))
   , m_entity_world_map(new entity_world_map(fingerprint.arena_width,
                                             fingerprint.arena_height))
 {
-  fill_context(*m_context);
-
   const std::vector<bim::game::position_on_grid> forbidden_positions =
-      add_players(*m_context, *m_registry, *m_entity_world_map,
+      add_players(m_context, *m_registry, *m_entity_world_map,
                   fingerprint.player_count, fingerprint.arena_width,
                   fingerprint.arena_height);
 
@@ -179,7 +177,7 @@ bim::game::contest::contest(const contest_fingerprint& fingerprint)
   if (!!(fingerprint.features & feature_flags::fences))
     insert_random_fences(*m_arena, random, forbidden_positions);
 
-  insert_random_crates(*m_context, *m_arena, *m_entity_world_map, *m_registry,
+  insert_random_crates(m_context, *m_arena, *m_entity_world_map, *m_registry,
                        random, fingerprint.crate_probability,
                        fingerprint.features, forbidden_positions);
 
@@ -225,9 +223,9 @@ bim::game::contest_result bim::game::contest::tick()
   run_system_s(refresh_bomb_inventory, *m_registry);
   run_system_s(update_clocks, *m_registry, tick_interval);
   run_system_s(update_timers, *m_registry, tick_interval);
-  run_system_s(animator, *m_context, *m_registry, tick_interval);
+  run_system_s(animator, m_context, *m_registry, tick_interval);
 
-  run_system_s(apply_player_action, *m_context, *m_registry, *m_arena,
+  run_system_s(apply_player_action, m_context, *m_registry, *m_arena,
                *m_entity_world_map);
 
   run_system("arena_reduction", m_arena_reduction->update(*m_registry));
@@ -235,15 +233,15 @@ bim::game::contest_result bim::game::contest::tick()
 
   run_system_s(trigger_crushed_timers, *m_registry);
 
-  run_system_s(update_bombs, *m_context, *m_registry, *m_arena,
+  run_system_s(update_bombs, m_context, *m_registry, *m_arena,
                *m_entity_world_map);
 
-  run_system_s(update_flames, *m_context, *m_registry, *m_entity_world_map);
+  run_system_s(update_flames, m_context, *m_registry, *m_entity_world_map);
   run_system_s(update_invincibility_state, *m_registry);
   run_system_s(update_shields, *m_registry);
 
-  run_system_s(update_crates, *m_context, *m_registry);
-  run_system_s(update_invisibility_state, *m_context, *m_registry);
+  run_system_s(update_crates, m_context, *m_registry);
+  run_system_s(update_invisibility_state, m_context, *m_registry);
 
   run_system_t(bomb_power_up_spawner, update_power_up_spawners, *m_registry,
                *m_entity_world_map);
@@ -261,7 +259,7 @@ bim::game::contest_result bim::game::contest::tick()
                *m_entity_world_map);
   run_system_s(update_shield_power_ups, *m_registry, *m_entity_world_map);
 
-  run_system_s(update_players, *m_context, *m_registry);
+  run_system_s(update_players, m_context, *m_registry);
   run_system("fog_of_war", m_fog_of_war->update(*m_registry));
 
   run_system_s(remove_dead_objects, *m_registry, *m_entity_world_map);
@@ -277,12 +275,12 @@ bim::game::contest_result bim::game::contest::tick()
         bim_assert(m_registry->valid(e));
 #endif
 
-  return check_game_over(*m_context, *m_registry);
+  return check_game_over(m_context, *m_registry);
 }
 
 const bim::game::context& bim::game::contest::context() const
 {
-  return *m_context;
+  return m_context;
 }
 
 entt::registry& bim::game::contest::registry()

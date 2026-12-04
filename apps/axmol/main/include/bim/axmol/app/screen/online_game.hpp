@@ -39,6 +39,7 @@ namespace bim::game
 {
   class contest;
   class contest_result;
+  class context;
   struct animation_state;
   struct fractional_position_on_grid;
   struct invisibility_state;
@@ -176,6 +177,8 @@ namespace bim::axmol::app
     void stop();
 
   private:
+    const std::unique_ptr<const bim::game::context> m_game_context;
+
     bim::axmol::input::tree m_inputs;
     bim_declare_controls_struct(controls, m_controls, 8);
     bim::axmol::input::keyboard_gamepad_handle m_keyboard_gamepad;

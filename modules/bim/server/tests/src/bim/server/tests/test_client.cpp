@@ -8,6 +8,7 @@
 #include <bim/net/exchange/game_update_exchange.hpp>
 
 #include <bim/game/contest.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/player_action.hpp>
 
 #include <gtest/gtest.h>
@@ -15,7 +16,8 @@
 bim::server::tests::test_client::test_client(
     bim::server::tests::fake_scheduler& scheduler,
     iscool::net::message_stream& message_stream)
-  : m_scheduler(scheduler)
+  : m_game_context(new bim::game::context())
+  , m_scheduler(scheduler)
   , m_authentication(message_stream)
   , m_new_game(message_stream)
 {
@@ -181,7 +183,8 @@ void bim::server::tests::test_client::launch_game(
       stream, *session, event.channel);
   m_game_update = std::make_unique<bim::net::game_update_exchange>(
       *m_message_channel, event.fingerprint.player_count);
-  contest = std::make_unique<bim::game::contest>(event.fingerprint);
+  contest =
+      std::make_unique<bim::game::contest>(*m_game_context, event.fingerprint);
   contest_runner = std::make_unique<bim::net::contest_runner>(
       *contest, *m_game_update, event.player_index,
       event.fingerprint.player_count);

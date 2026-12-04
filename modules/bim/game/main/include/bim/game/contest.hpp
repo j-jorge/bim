@@ -30,7 +30,7 @@ namespace bim::game
         std::chrono::milliseconds(20);
 
   public:
-    explicit contest(const contest_fingerprint& fingerprint);
+    contest(const context& context, const contest_fingerprint& fingerprint);
     ~contest();
 
     contest_result tick();
@@ -49,8 +49,9 @@ namespace bim::game
     fog_map(std::size_t player_index) const;
 
   private:
+    const bim::game::context& m_context;
+
     const std::unique_ptr<entt::registry> m_registry;
-    const std::unique_ptr<bim::game::context> m_context;
     const std::unique_ptr<bim::game::arena> m_arena;
     const std::unique_ptr<entity_world_map> m_entity_world_map;
 

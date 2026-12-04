@@ -3,6 +3,7 @@
 #include <bim/game/contest.hpp>
 #include <bim/game/contest_result.hpp>
 #include <bim/game/contest_timeline.hpp>
+#include <bim/game/context/context.hpp>
 #include <bim/game/dump_arena.hpp>
 #include <bim/game/feature_flags.hpp>
 #include <bim/game/feature_flags_string.hpp>
@@ -66,7 +67,8 @@ static void dump_timeline(const bim::game::contest_timeline& timeline)
 
   std::cout << "]\n" << page_separator << '\n';
 
-  bim::game::contest contest(fingerprint);
+  const bim::game::context context;
+  bim::game::contest contest(context, fingerprint);
 
   std::cout << "Initial state\n";
   bim::game::dump_arena(contest.arena(), contest.entity_map(),

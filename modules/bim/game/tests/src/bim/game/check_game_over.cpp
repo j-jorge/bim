@@ -2,7 +2,6 @@
 #include <bim/game/check_game_over.hpp>
 
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/fill_context.hpp>
 #include <bim/game/entity_world_map.hpp>
 #include <bim/game/factory/main_timer.hpp>
 #include <bim/game/factory/player.hpp>
@@ -14,9 +13,7 @@
 
 TEST(bim_game_check_game_over, no_player)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   const entt::registry registry;
 
   const bim::game::contest_result result =
@@ -28,9 +25,7 @@ TEST(bim_game_check_game_over, no_player)
 
 TEST(bim_game_check_game_over, one_player)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 2, 0, 0,
@@ -46,9 +41,7 @@ TEST(bim_game_check_game_over, one_player)
 
 TEST(bim_game_check_game_over, two_players)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 1, 0, 0,
@@ -65,9 +58,7 @@ TEST(bim_game_check_game_over, two_players)
 
 TEST(bim_game_check_game_over, three_players)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 0, 0, 0,
@@ -86,9 +77,7 @@ TEST(bim_game_check_game_over, three_players)
 
 TEST(bim_game_check_game_over, four_players)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 0, 0, 0,
@@ -109,9 +98,7 @@ TEST(bim_game_check_game_over, four_players)
 
 TEST(bim_game_check_game_over, two_players_timeout)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 1, 0, 0,
@@ -136,9 +123,7 @@ TEST(bim_game_check_game_over, two_players_timeout)
 
 TEST(bim_game_check_game_over, three_players_timeout)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 0, 0, 0,
@@ -165,9 +150,7 @@ TEST(bim_game_check_game_over, three_players_timeout)
 
 TEST(bim_game_check_game_over, four_players_timeout)
 {
-  bim::game::context context;
-  bim::game::fill_context(context);
-
+  const bim::game::context context;
   entt::registry registry;
   bim::game::entity_world_map entity_map(3, 3);
   bim::game::player_factory(registry, entity_map, 0, 0, 0,
