@@ -1,5 +1,6 @@
 set(main_sources
   main/src/bim/axmol/app/alloc_assets.cpp
+  main/src/bim/axmol/app/animation_bindings.cpp
   main/src/bim/axmol/app/application.cpp
   main/src/bim/axmol/app/application_event_dispatcher.cpp
   main/src/bim/axmol/app/application_event_listener.cpp

@@ -6,10 +6,8 @@
 #include <bim/axmol/input/tree.hpp>
 #include <bim/axmol/widget/declare_controls_struct.hpp>
 
-#include <bim/game/animation/animation_id.hpp>
 #include <bim/game/cell_edge_fwd.hpp>
 #include <bim/game/cell_neighborhood_fwd.hpp>
-#include <bim/game/component/flame_direction_fwd.hpp>
 #include <bim/game/per_player_array.hpp>
 
 #include <bim/bit_map.hpp>
@@ -30,7 +28,6 @@
 
 namespace bim::axmol::widget
 {
-  struct animation;
   class animation_cache;
   class context;
 }
@@ -88,6 +85,7 @@ namespace iscool::system
 
 namespace bim::axmol::app
 {
+  class animation_bindings;
   class application_event_dispatcher;
   class fog_display;
   class player;
@@ -122,15 +120,6 @@ namespace bim::axmol::app
 
   private:
     struct fence;
-
-    using animation_map =
-        boost::unordered_flat_map<bim::game::animation_id,
-                                  const bim::axmol::widget::animation*>;
-    using flame_animation_per_direction =
-        std::array<animation_map, bim::game::flame_direction_count>;
-    using flame_direction_per_segment =
-        std::array<flame_animation_per_direction,
-                   bim::game::flame_segment_count>;
 
   private:
     void create_power_up_shader(std::vector<ax::Sprite*>& sprites,
@@ -199,6 +188,7 @@ namespace bim::axmol::app
     std::unique_ptr<bim::net::contest_runner> m_contest_runner;
 
     std::unique_ptr<bim::axmol::widget::animation_cache> m_animation_cache;
+    std::unique_ptr<animation_bindings> m_animation_bindings;
 
     std::vector<player*> m_players;
     std::array<std::vector<ax::Sprite*>,
@@ -210,8 +200,6 @@ namespace bim::axmol::app
                  bim::game::cell_edge_count>
         m_fence_assets;
 
-    animation_map m_animations;
-
     std::vector<ax::Sprite*> m_animation_sprites;
     std::size_t m_animation_sprite_index;
 
@@ -220,7 +208,6 @@ namespace bim::axmol::app
     std::vector<ax::Sprite*> m_falling_blocks_shadows;
     std::vector<ax::Sprite*> m_bombs;
     std::vector<ax::Sprite*> m_flames;
-    flame_direction_per_segment m_flame_animations;
     std::vector<ax::Sprite*> m_bomb_power_ups;
     std::vector<ax::Sprite*> m_flame_power_ups;
     std::vector<ax::Sprite*> m_invisibility_power_ups;

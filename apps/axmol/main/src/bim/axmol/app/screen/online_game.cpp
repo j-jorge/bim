@@ -2,6 +2,7 @@
 #include <bim/axmol/app/screen/online_game.hpp>
 
 #include <bim/axmol/app/alloc_assets.hpp>
+#include <bim/axmol/app/animation_bindings.hpp>
 #include <bim/axmol/app/application_event_dispatcher.hpp>
 #include <bim/axmol/app/fog_display.hpp>
 #include <bim/axmol/app/widget/player.hpp>
@@ -63,9 +64,6 @@
 #include <bim/game/contest.hpp>
 #include <bim/game/contest_fingerprint.hpp>
 #include <bim/game/context/context.hpp>
-#include <bim/game/context/crate_animations.hpp>
-#include <bim/game/context/flame_animations.hpp>
-#include <bim/game/context/smoke_animations.hpp>
 #include <bim/game/level_generation.hpp>
 #include <bim/game/player_action.hpp>
 #include <bim/game/static_wall.hpp>
@@ -155,12 +153,13 @@ bim::axmol::app::online_game::online_game(
                     &*style.get_declaration("display.player-2"),
                     &*style.get_declaration("display.player-3"),
                     &*style.get_declaration("display.player-4") }
-  , m_animation_cache(new bim::axmol::widget::animation_cache())
+  , m_animation_cache(
+        new bim::axmol::widget::animation_cache("animations.json"sv))
+  , m_animation_bindings(
+        new animation_bindings(*m_animation_cache, *m_game_context))
   , m_fog(new fog_display(context, *style.get_declaration("fog-display")))
   , m_arena_width_in_blocks(*style.get_number("arena-width-in-blocks"))
 {
-  m_animation_cache->load("animations.json"sv);
-
   m_nodes = m_controls->all_nodes;
   bim::axmol::widget::merge_named_node_groups(m_nodes, m_fog->display_nodes());
 
@@ -395,64 +394,9 @@ void bim::axmol::app::online_game::displaying(
       m_context.get_session_handler()->session_id(), event.channel);
 
   const int player_count = event.fingerprint.player_count;
-  const bim::game::player_animations& player_animations =
-      m_contest->context().get<const bim::game::player_animations>();
 
   for (int i = 0; i != player_count; ++i)
-    m_players[i]->configure(*m_animation_cache, player_animations, i);
-
-  {
-    const bim::game::flame_animations& animations =
-        m_contest->context().get<const bim::game::flame_animations>();
-    const bim::game::animation_id ids[] = { animations.warm_up,
-                                            animations.burn,
-                                            animations.cool_down };
-    constexpr std::string_view id_names[] = { "warm_up", "burn", "cool_down" };
-    constexpr bim::game::flame_direction all_directions[] = {
-      bim::game::flame_direction::right, bim::game::flame_direction::down,
-      bim::game::flame_direction::left, bim::game::flame_direction::up
-    };
-    constexpr bim::game::flame_segment all_segments[] = {
-      bim::game::flame_segment::tip, bim::game::flame_segment::arm,
-      bim::game::flame_segment::origin
-    };
-
-    std::string buffer;
-    buffer.reserve(64);
-
-    for (const bim::game::flame_segment s : all_segments)
-      for (const bim::game::flame_direction d : all_directions)
-        {
-          m_flame_animations[(int)s][(int)d].clear();
-
-          for (std::size_t i = 0, n = std::size(ids); i != n; ++i)
-            {
-              buffer.clear();
-              buffer += "flame_";
-              buffer += bim::game::to_string(s);
-              buffer += '_';
-              buffer += bim::game::to_string(d);
-              buffer += '_';
-              buffer += id_names[i];
-
-              m_flame_animations[(int)s][(int)d][ids[i]] =
-                  &m_animation_cache->get(buffer);
-            }
-        }
-  }
-
-  {
-    const bim::game::crate_animations& animations =
-        m_contest->context().get<const bim::game::crate_animations>();
-    m_animations[animations.idle] = &m_animation_cache->get("crate.idle");
-    m_animations[animations.burn] = &m_animation_cache->get("crate.burn");
-  }
-
-  {
-    const bim::game::smoke_animations& animations =
-        m_contest->context().get<const bim::game::smoke_animations>();
-    m_animations[animations.in_out] = &m_animation_cache->get("smoke.in_out");
-  }
+    m_players[i]->configure(i);
 
   m_update_exchange = std::make_unique<bim::net::game_update_exchange>(
       *m_game_channel, player_count);
@@ -909,7 +853,7 @@ void bim::axmol::app::online_game::display_animations()
                  const bim::game::animation_state& state) -> void
             {
               ax::Sprite& s = *m_animation_sprites[m_animation_sprite_index];
-              m_animations[state.model]->apply(s, state);
+              m_animation_bindings->apply(s, state);
 
               display_at(
                   p.y, s,
@@ -962,7 +906,8 @@ void bim::axmol::app::online_game::display_player(
       p.grid_aligned_y(), w,
       m_display_config.grid_position_to_display(p.x_float(), p.y_float()));
 
-  w.set_animation(bim::game::has_shield(registry, e), a);
+  w.set_animation(*m_animation_bindings, bim::game::has_shield(registry, e),
+                  a);
 
   std::uint8_t opacity;
 
@@ -1043,8 +988,7 @@ void bim::axmol::app::online_game::display_flames()
                                const bim::game::animation_state& a) -> void
             {
               ax::Sprite& s = *m_flames[asset_index];
-              m_flame_animations[(int)f.segment][(int)f.direction][a.model]
-                  ->apply(s, a);
+              m_animation_bindings->apply(s, f, a);
 
               display_at(
                   p.y, s,
