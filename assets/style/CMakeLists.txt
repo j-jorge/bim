@@ -55,7 +55,6 @@ set(application_style_files
   app/screen/part/menu-background-bounds.json
   app/screen/part/menu-stripe.json
   app/screen/part/menu-stripe-bounds.json
-  app/screen/part/player.json
   app/screen/part/wallet.json
 
   app/screen/shop/amount-label.json

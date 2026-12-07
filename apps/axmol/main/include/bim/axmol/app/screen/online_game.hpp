@@ -88,7 +88,6 @@ namespace bim::axmol::app
   class animation_bindings;
   class application_event_dispatcher;
   class fog_display;
-  class player;
 
   class online_game
   {
@@ -190,7 +189,8 @@ namespace bim::axmol::app
     std::unique_ptr<bim::axmol::widget::animation_cache> m_animation_cache;
     std::unique_ptr<animation_bindings> m_animation_bindings;
 
-    std::vector<player*> m_players;
+    std::vector<ax::Sprite*> m_players;
+    std::vector<ax::backend::ProgramState*> m_player_program;
     std::array<std::vector<ax::Sprite*>,
                bim::game::cell_neighborhood_layout_count>
         m_static_walls;

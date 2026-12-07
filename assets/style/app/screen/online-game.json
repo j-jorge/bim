@@ -180,10 +180,6 @@
 
     "arena-width-in-blocks": 13,
 
-    "player": [
-      "app/screen/part/player"
-    ],
-
     "arena-border.top/frame": "sprites/arena-border.png",
 
     "arena-border.left": [
@@ -246,6 +242,14 @@
         "frame": "sprites/pixel.png",
         "color": "black",
         "opacity": 0.4
+      }
+    ],
+
+    "player": [
+      {
+        "anchor-point.x": 0.5,
+        "anchor-point.y": 0.33,
+        "frame": "sprites/player/1-walk-front-0-4.png"
       }
     ],
 

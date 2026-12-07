@@ -35,7 +35,6 @@ set(main_sources
 
   main/src/bim/axmol/app/widget/game_feature_button.cpp
   main/src/bim/axmol/app/widget/feature_deck.cpp
-  main/src/bim/axmol/app/widget/player.cpp
   main/src/bim/axmol/app/widget/register_widgets.cpp
 )
 

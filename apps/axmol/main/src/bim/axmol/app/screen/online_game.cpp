@@ -5,7 +5,6 @@
 #include <bim/axmol/app/animation_bindings.hpp>
 #include <bim/axmol/app/application_event_dispatcher.hpp>
 #include <bim/axmol/app/fog_display.hpp>
-#include <bim/axmol/app/widget/player.hpp>
 
 #include <bim/axmol/widget/animation/animation.hpp>
 #include <bim/axmol/widget/animation/animation_cache.hpp>
@@ -197,20 +196,39 @@ bim::axmol::app::online_game::online_game(
   const bim::axmol::widget::context& widget_context =
       *m_context.get_widget_context();
 
-  m_players.resize(bim::game::g_max_player_count);
+  ::alloc_assets(m_players, widget_context, bim::game::g_max_player_count,
+                 *style.get_declaration("player"), *m_controls->arena);
 
-  const iscool::style::declaration& player_style =
-      *style.get_declaration("player");
+  {
+    ax::backend::Program* const program =
+        widget_context.shaders.find("player");
 
-  for (int i = 0; i != bim::game::g_max_player_count; ++i)
-    {
-      m_players[i] = bim::axmol::widget::factory<player>::create(
-                         *m_context.get_widget_context(), player_style)
-                         .get();
+    for (int i = 0; i != bim::game::g_max_player_count; ++i)
+      {
+        ax::backend::ProgramState* const program_state =
+            new ax::backend::ProgramState(program);
+        program_state->autorelease();
 
-      m_players[i]->setVisible(false);
-      m_controls->arena->addChild(m_players[i]);
-    }
+        const ax::backend::UniformLocation blue_cyan_uniform =
+            program_state->getUniformLocation("blue_cyan_rotation");
+
+        static constexpr ax::Vec2 blue_cyan_rotation[] = {
+          { 0.0f, 0.0f },
+          { -110.0f, -80.0f },
+          { 80.0f, 90.0f },
+          { 135.0f, 160.0f },
+        };
+
+        const ax::Vec2& rotation = blue_cyan_rotation[i];
+        program_state->setUniform(blue_cyan_uniform, &rotation,
+                                  sizeof(rotation));
+        program_state->updateBatchId();
+
+        m_players[i]->setProgramState(program_state);
+        m_players[i]->setVisible(false);
+        m_controls->arena->addChild(m_players[i]);
+      }
+  }
 
   constexpr int inner_width = bim::game::g_default_arena_width - 2;
   constexpr int inner_height = bim::game::g_default_arena_height - 2;
@@ -394,9 +412,6 @@ void bim::axmol::app::online_game::displaying(
       m_context.get_session_handler()->session_id(), event.channel);
 
   const int player_count = event.fingerprint.player_count;
-
-  for (int i = 0; i != player_count; ++i)
-    m_players[i]->configure(i);
 
   m_update_exchange = std::make_unique<bim::net::game_update_exchange>(
       *m_game_channel, player_count);
@@ -878,7 +893,7 @@ void bim::axmol::app::online_game::display_players()
         break;
       }
 
-  for (player* p : m_players)
+  for (ax::Sprite* const p : m_players)
     p->setVisible(false);
 
   registry
@@ -900,14 +915,13 @@ void bim::axmol::app::online_game::display_player(
     const bim::game::animation_state& a)
 {
   const entt::registry& registry = m_contest->registry();
-  bim::axmol::app::player& w = *m_players[player.index];
+  ax::Sprite& w = *m_players[player.index];
 
   display_at(
       p.grid_aligned_y(), w,
       m_display_config.grid_position_to_display(p.x_float(), p.y_float()));
 
-  w.set_animation(*m_animation_bindings, bim::game::has_shield(registry, e),
-                  a);
+  m_animation_bindings->apply_player(w, bim::game::has_shield(registry, e), a);
 
   std::uint8_t opacity;
 
