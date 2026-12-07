@@ -42,10 +42,13 @@ namespace bim::server::tests
     iscool::log::scoped_initializer m_log;
     bim::server::tests::fake_scheduler m_scheduler;
 
+  public:
+    bim::server::server server;
+
+  private:
     iscool::net::socket_stream m_socket_stream;
 
   public:
-    bim::server::server server;
     iscool::net::message_stream message_stream;
     const bim::server::config config;
     std::array<bim::server::tests::test_client, 4> clients;

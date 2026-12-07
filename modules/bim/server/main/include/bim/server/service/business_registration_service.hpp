@@ -20,7 +20,8 @@ namespace bim::server
   {
   public:
     business_registration_service(
-        const config& config, const bim::business::request_headers& headers);
+        const config& config, const bim::business::request_headers& headers,
+        unsigned short port);
     ~business_registration_service();
 
   private:

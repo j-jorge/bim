@@ -63,7 +63,7 @@ many_games_test::many_games_test()
             return config;
           }())
   , m_server(m_config)
-  , m_socket_stream("localhost:" + std::to_string(m_config.port),
+  , m_socket_stream("localhost:" + std::to_string(m_server.port()),
                     iscool::net::socket_mode::client{})
   , m_message_stream(m_socket_stream)
 {}

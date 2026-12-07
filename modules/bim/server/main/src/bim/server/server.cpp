@@ -12,7 +12,7 @@
 bim::server::server::server(const config& config)
   : m_socket(config.port)
   , m_request_headers(config.business_token)
-  , m_business_registration(config, m_request_headers)
+  , m_business_registration(config, m_request_headers, port())
   , m_statistics(config)
   , m_session_service(config, m_statistics)
   , m_authentication_service(config, m_socket, m_session_service, m_statistics)
@@ -20,7 +20,7 @@ bim::server::server::server(const config& config)
   , m_lobby_service(config, m_socket, m_session_service, m_game_service)
 {
   ic_log(iscool::log::nature::info(), "server", "Server is up on port {}.",
-         config.port);
+         port());
   ic_log(iscool::log::nature::info(), "server", "Protocol version is {}.",
          bim::net::protocol_version);
 
@@ -30,6 +30,11 @@ bim::server::server::server(const config& config)
         {
           dispatch(endpoint, message);
         });
+}
+
+unsigned short bim::server::server::port() const
+{
+  return m_socket.local_port();
 }
 
 void bim::server::server::shut_down()

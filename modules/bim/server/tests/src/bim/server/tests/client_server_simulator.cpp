@@ -18,9 +18,9 @@
 bim::server::tests::client_server_simulator::client_server_simulator(
     std::uint8_t player_count, const bim::server::config& config)
   : m_player_count(player_count)
-  , m_socket_stream("localhost:" + std::to_string(config.port),
-                    iscool::net::socket_mode::client{})
   , server(config)
+  , m_socket_stream("localhost:" + std::to_string(server.port()),
+                    iscool::net::socket_mode::client{})
   , message_stream(m_socket_stream)
   , config(config)
   , clients{ bim::server::tests::test_client(m_scheduler, message_stream),

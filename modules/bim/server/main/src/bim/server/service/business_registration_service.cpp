@@ -22,7 +22,8 @@
 #include <json/value.h>
 
 bim::server::business_registration_service::business_registration_service(
-    const config& config, const bim::business::request_headers& headers)
+    const config& config, const bim::business::request_headers& headers,
+    unsigned short port)
   : m_url(BIM_BUSINESS_SERVER_URL "/gs/hello")
   , m_request_headers(headers)
   , m_pulse(config.business_registration_pulse_seconds)
@@ -34,7 +35,7 @@ bim::server::business_registration_service::business_registration_service(
       return;
     }
 
-  const std::string my_url = config.host + ':' + std::to_string(config.port);
+  const std::string my_url = config.host + ':' + std::to_string(port);
 
   ic_log(iscool::log::nature::info(), "business_registration_service",
          "Starting, registering as '{}'", my_url);

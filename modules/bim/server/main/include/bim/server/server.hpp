@@ -22,6 +22,8 @@ namespace bim::server
   public:
     explicit server(const config& config);
 
+    [[nodiscard]] unsigned short port() const;
+
     void shut_down();
     [[nodiscard]] bool has_any_activity() const;
 

@@ -43,7 +43,7 @@ server_bots_test::server_bots_test()
             return config;
           }())
   , m_server(m_config)
-  , m_socket_stream("localhost:" + std::to_string(m_config.port),
+  , m_socket_stream("localhost:" + std::to_string(m_server.port()),
                     iscool::net::socket_mode::client{})
   , m_message_stream(m_socket_stream)
   , m_clients{ bim::server::tests::test_client(m_scheduler, m_message_stream),
