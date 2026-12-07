@@ -1,5 +1,6 @@
 00-android-sdk.sh
 00-axslcc.sh
+00-gtest-parallel.sh
 00-gradlew.sh
 00-image-magick.sh
 00-boost.sh

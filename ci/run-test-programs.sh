@@ -69,8 +69,8 @@ then
               "--track-origins=yes"
               "--exit-on-first-error=yes")
 else
-    test_args=()
-    launcher=()
+    test_args=("--")
+    launcher=(gtest-parallel)
 fi
 
 if [[ "${verbose:-0}" = 0 ]]
