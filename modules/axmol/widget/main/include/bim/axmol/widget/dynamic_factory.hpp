@@ -26,8 +26,15 @@ namespace bim::axmol::widget
   class dynamic_factory
   {
   public:
+    using factory_function = std::function<bim::axmol::ref_ptr<ax::Node>(
+        const context&, const iscool::style::declaration&)>;
+
+  public:
     template <typename T>
     void register_widget(const std::string& type);
+
+    template <typename T>
+    void register_widget(const std::string& type, factory_function f);
 
     [[nodiscard]] bim::axmol::ref_ptr<ax::Node>
     create(std::string_view type, const context& c,

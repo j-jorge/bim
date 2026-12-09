@@ -12,11 +12,18 @@ template <typename T>
 void bim::axmol::widget::dynamic_factory::register_widget(
     const std::string& type)
 {
-  m_factory.register_typename(
+  register_widget<T>(
       type,
       [](const context& c, const iscool::style::declaration& style)
           -> bim::axmol::ref_ptr<ax::Node>
         {
           return factory<T>::create(c, style);
         });
+}
+
+template <typename T>
+void bim::axmol::widget::dynamic_factory::register_widget(
+    const std::string& type, factory_function f)
+{
+  m_factory.register_typename(type, std::move(f));
 }
