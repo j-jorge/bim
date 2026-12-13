@@ -22,7 +22,7 @@ TEST(bim_axmol_widget_factory_node, factory)
 {
   const bim::axmol::colour_chart colors;
   bim::axmol::style::cache style_cache(colors);
-  const bim::axmol::widget::dynamic_factory widget_factory;
+  bim::axmol::widget::dynamic_factory widget_factory;
   const bim::axmol::action::dynamic_factory action_factory;
   bim::axmol::widget::font_catalog fonts;
   bim::axmol::widget::shader_catalog shaders;

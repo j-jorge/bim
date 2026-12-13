@@ -3,7 +3,11 @@
 
 #include <bim/axmol/app/widget/feature_deck.hpp>
 
+#include <bim/axmol/widget/context.hpp>
 #include <bim/axmol/widget/dynamic_factory.impl.hpp>
+
+#include <bim/axmol/style/apply_display.hpp>
+#include <bim/axmol/style/cache.hpp>
 
 void bim::axmol::app::register_widgets(
     bim::axmol::widget::dynamic_factory& factory)
@@ -14,3 +18,8 @@ void bim::axmol::app::register_widgets(
 
 #undef register_type
 }
+
+void bim::axmol::app::register_widgets(
+    bim::axmol::widget::dynamic_factory& factory,
+    const animation_bindings& anim_bindings)
+{}

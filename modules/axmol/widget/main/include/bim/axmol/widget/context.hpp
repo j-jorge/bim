@@ -30,7 +30,7 @@ namespace bim::axmol
     public:
       const bim::axmol::colour_chart& colors;
       bim::axmol::style::cache& style_cache;
-      const dynamic_factory& factory;
+      dynamic_factory& factory;
       const bim::axmol::action::dynamic_factory& action_factory;
 
       font_catalog& fonts;

@@ -6,9 +6,13 @@
 #include <bim/app/job/authenticate_with_business_job.hpp>
 #include <bim/app/job/fetch_config_job.hpp>
 
+#include <bim/axmol/widget/animation/animation_cache.hpp>
+
 #include <bim/business/request_headers.hpp>
 
 #include <bim/net/session_handler.hpp>
+
+#include <bim/game/context/context.hpp>
 
 #include <iscool/context.hpp>
 #include <iscool/http/request_connection.hpp>
@@ -68,6 +72,7 @@ namespace Json
 
 namespace bim::axmol::app
 {
+  class animation_bindings;
   class application_event_dispatcher;
   class loading_screen;
   class main_scene;
@@ -91,7 +96,11 @@ namespace bim::axmol::app
             ((iscool::system::haptic_feedback*)(haptic_feedback))          //
             ((bool)(enable_debug))                                         //
             ),
-        ic_context_declare_properties(                                 //
+        ic_context_declare_properties(                  //
+            ((const bim::game::context*)(game_context)) //
+            ((const bim::axmol::app::
+                  animation_bindings*)(animation_bindings))            //
+            ((bim::axmol::widget::animation_cache*)(animation_cache))  //
             ((bim::net::session_handler*)(session_handler))            //
             ((bim::app::config*)(config))                              //
             ((const bim::business::request_headers*)(request_headers)) //
@@ -167,5 +176,9 @@ namespace bim::axmol::app
 
     /// Pending messages to be shown to the user.
     std::vector<std::string> m_messages;
+
+    const bim::game::context m_game_context;
+    bim::axmol::widget::animation_cache m_animation_cache;
+    std::unique_ptr<const animation_bindings> m_animation_bindings;
   };
 }

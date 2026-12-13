@@ -19,7 +19,6 @@ namespace bim::axmol::widget
   {
   public:
     animation_cache();
-    explicit animation_cache(const std::string_view& json_path);
     ~animation_cache();
 
     void load(const std::string_view& json_path);
