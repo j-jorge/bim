@@ -22,12 +22,6 @@
 
 bim::axmol::widget::animation_cache::animation_cache() = default;
 
-bim::axmol::widget::animation_cache::animation_cache(
-    const std::string_view& json_path)
-{
-  load(json_path);
-}
-
 bim::axmol::widget::animation_cache::~animation_cache() = default;
 
 void bim::axmol::widget::animation_cache::load(

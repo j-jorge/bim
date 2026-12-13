@@ -48,6 +48,7 @@ namespace bim
   namespace game
   {
     class contest_result;
+    class context;
   }
 }
 
@@ -86,6 +87,7 @@ namespace bim::app
 
 namespace bim::axmol::app
 {
+  class animation_bindings;
   class application_event_dispatcher;
   class end_game;
   class game_features;
@@ -103,7 +105,10 @@ namespace bim::axmol::app
 
     ic_declare_context(
         m_context,
-        ic_context_declare_parent_properties(                              //
+        ic_context_declare_parent_properties( //
+            ((const bim::axmol::app::
+                  animation_bindings*)(animation_bindings))                //
+            ((const bim::game::context*)(game_context))                    //
             ((iscool::preferences::local_preferences*)(local_preferences)) //
             ((const bim::business::request_headers*)(request_headers))     //
             ((bim::app::player_profile*)(player_profile))                  //

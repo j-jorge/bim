@@ -28,7 +28,6 @@
 
 namespace bim::axmol::widget
 {
-  class animation_cache;
   class context;
 }
 
@@ -96,7 +95,10 @@ namespace bim::axmol::app
 
     ic_declare_context(
         m_context,
-        ic_context_declare_parent_properties(                              //
+        ic_context_declare_parent_properties( //
+            ((const bim::axmol::app::
+                  animation_bindings*)(animation_bindings))                //
+            ((const bim::game::context*)(game_context))                    //
             ((const bim::axmol::widget::context*)(widget_context))         //
             ((application_event_dispatcher*)(event_dispatcher))            //
             ((bim::net::session_handler*)(session_handler))                //
@@ -165,8 +167,6 @@ namespace bim::axmol::app
     void stop();
 
   private:
-    const std::unique_ptr<const bim::game::context> m_game_context;
-
     bim::axmol::input::tree m_inputs;
     bim_declare_controls_struct(controls, m_controls, 8);
     bim::axmol::input::keyboard_gamepad_handle m_keyboard_gamepad;
@@ -185,9 +185,6 @@ namespace bim::axmol::app
     std::unique_ptr<iscool::net::message_channel> m_game_channel;
     std::unique_ptr<bim::net::game_update_exchange> m_update_exchange;
     std::unique_ptr<bim::net::contest_runner> m_contest_runner;
-
-    std::unique_ptr<bim::axmol::widget::animation_cache> m_animation_cache;
-    std::unique_ptr<animation_bindings> m_animation_bindings;
 
     std::vector<ax::Sprite*> m_players;
     std::vector<ax::backend::ProgramState*> m_player_program;

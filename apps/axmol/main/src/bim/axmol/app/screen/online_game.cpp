@@ -7,7 +7,6 @@
 #include <bim/axmol/app/fog_display.hpp>
 
 #include <bim/axmol/widget/animation/animation.hpp>
-#include <bim/axmol/widget/animation/animation_cache.hpp>
 #include <bim/axmol/widget/apply_bounds.hpp>
 #include <bim/axmol/widget/apply_display.hpp>
 #include <bim/axmol/widget/context.hpp>
@@ -135,7 +134,6 @@ struct bim::axmol::app::online_game::fence
 bim::axmol::app::online_game::online_game(
     const context& context, const iscool::style::declaration& style)
   : m_context(context)
-  , m_game_context(new bim::game::context())
   , m_controls(*context.get_widget_context(),
                *style.get_declaration("widgets"))
   , m_keyboard_gamepad(ax::EventKeyboard::KeyCode::KEY_UP_ARROW,
@@ -152,10 +150,6 @@ bim::axmol::app::online_game::online_game(
                     &*style.get_declaration("display.player-2"),
                     &*style.get_declaration("display.player-3"),
                     &*style.get_declaration("display.player-4") }
-  , m_animation_cache(
-        new bim::axmol::widget::animation_cache("animations.json"sv))
-  , m_animation_bindings(
-        new animation_bindings(*m_animation_cache, *m_game_context))
   , m_fog(new fog_display(context, *style.get_declaration("fog-display")))
   , m_arena_width_in_blocks(*style.get_number("arena-width-in-blocks"))
 {
@@ -405,8 +399,8 @@ void bim::axmol::app::online_game::displaying(
       m_context.get_widget_context()->style_cache, m_controls->all_nodes,
       *m_style_player[event.player_index]);
 
-  m_contest =
-      std::make_unique<bim::game::contest>(*m_game_context, event.fingerprint);
+  m_contest = std::make_unique<bim::game::contest>(
+      *m_context.get_game_context(), event.fingerprint);
   m_game_channel = std::make_unique<iscool::net::message_channel>(
       m_context.get_session_handler()->message_stream(),
       m_context.get_session_handler()->session_id(), event.channel);
@@ -868,7 +862,7 @@ void bim::axmol::app::online_game::display_animations()
                  const bim::game::animation_state& state) -> void
             {
               ax::Sprite& s = *m_animation_sprites[m_animation_sprite_index];
-              m_animation_bindings->apply(s, state);
+              m_context.get_animation_bindings()->apply(s, state);
 
               display_at(
                   p.y, s,
@@ -921,7 +915,8 @@ void bim::axmol::app::online_game::display_player(
       p.grid_aligned_y(), w,
       m_display_config.grid_position_to_display(p.x_float(), p.y_float()));
 
-  m_animation_bindings->apply_player(w, bim::game::has_shield(registry, e), a);
+  m_context.get_animation_bindings()->apply_player(
+      w, bim::game::has_shield(registry, e), a);
 
   std::uint8_t opacity;
 
@@ -1002,7 +997,7 @@ void bim::axmol::app::online_game::display_flames()
                                const bim::game::animation_state& a) -> void
             {
               ax::Sprite& s = *m_flames[asset_index];
-              m_animation_bindings->apply(s, f, a);
+              m_context.get_animation_bindings()->apply(s, f, a);
 
               display_at(
                   p.y, s,

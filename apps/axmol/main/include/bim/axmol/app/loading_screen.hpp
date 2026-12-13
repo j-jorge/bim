@@ -23,6 +23,7 @@ namespace iscool::style
 
 namespace bim::axmol::widget
 {
+  class animation_cache;
   class context;
 }
 
@@ -39,6 +40,7 @@ namespace bim::axmol::app
         m_context,
         ic_context_declare_parent_properties(                              //
             ((bim::axmol::widget::context*)(widget_context))               //
+            ((bim::axmol::widget::animation_cache*)(animation_cache))      //
             ((main_scene*)(main_scene))                                    //
             ((application_event_dispatcher*)(event_dispatcher))            //
             ((iscool::preferences::local_preferences*)(local_preferences)) //
@@ -59,6 +61,7 @@ namespace bim::axmol::app
     void load_translations();
     void load_textures();
     void load_sprite_sheets();
+    void load_animations();
     void load_shaders();
     void load_styles();
 

@@ -86,6 +86,10 @@
     "sprite-sheet-3.plist"
   ],
 
+  "animations": [
+    "animations.json"
+  ],
+
   "shaders": [
     {
       "id": "player",

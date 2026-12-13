@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include <bim/axmol/app/task/main_task.hpp>
 
+#include <bim/axmol/app/animation_bindings.hpp>
 #include <bim/axmol/app/loading_screen.hpp>
 #include <bim/axmol/app/popup/message.hpp>
 #include <bim/axmol/app/screen_wheel.hpp>
+#include <bim/axmol/app/widget/register_widgets.hpp>
+
+#include <bim/axmol/widget/context.hpp>
 
 #include <bim/net/message/authentication_error_code.hpp>
 
@@ -68,14 +72,17 @@ bim::axmol::app::main_task::main_task(context context,
                                       const iscool::style::declaration& style)
   : m_context(std::move(context))
   , m_device_id(bim::app::device_id())
-  , m_loading_screen(new loading_screen(
-        m_context, *style.get_declaration("loading-screen")))
   , m_fetch_config(*m_context.get_analytics())
   , m_authenticate_with_business(*m_context.get_analytics())
 {
   ic_log(iscool::log::nature::info(), "main_task", "Device ID is '{}'.",
          m_device_id);
   m_context.set_device_id(m_device_id);
+  m_context.set_game_context(&m_game_context);
+  m_context.set_animation_cache(&m_animation_cache);
+
+  m_loading_screen.reset(
+      new loading_screen(m_context, *style.get_declaration("loading-screen")));
 
   m_fetch_config.connect_to_done(
       [this]()
@@ -115,6 +122,13 @@ void bim::axmol::app::main_task::resources_loaded()
 {
   m_done_steps |= steps::resources;
   m_context.get_audio()->play_music("menu", iscool::audio::loop_mode::forever);
+
+  m_animation_bindings.reset(
+      new animation_bindings(m_animation_cache, m_game_context));
+  m_context.set_animation_bindings(m_animation_bindings.get());
+
+  register_widgets(m_context.get_widget_context()->factory,
+                   *m_animation_bindings);
 
   create_minimal_ui();
 

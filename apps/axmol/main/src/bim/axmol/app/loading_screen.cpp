@@ -5,6 +5,7 @@
 #include <bim/axmol/app/main_scene.hpp>
 
 #include <bim/axmol/widget/add_group_as_children.hpp>
+#include <bim/axmol/widget/animation/animation_cache.hpp>
 #include <bim/axmol/widget/apply_actions.hpp>
 #include <bim/axmol/widget/apply_bounds.hpp>
 #include <bim/axmol/widget/context.hpp>
@@ -29,6 +30,7 @@
 #include <iscool/json/cast_string.hpp>
 #include <iscool/json/from_file.hpp>
 #include <iscool/log/log.hpp>
+#include <iscool/log/nature/info.hpp>
 #include <iscool/log/nature/warning.hpp>
 #include <iscool/schedule/delayed_call.hpp>
 #include <iscool/signals/implement_signal.hpp>
@@ -198,6 +200,22 @@ void bim::axmol::app::loading_screen::load_sprite_sheets()
     cache.addSpriteFramesWithFile(r.asString());
 }
 
+void bim::axmol::app::loading_screen::load_animations()
+{
+  ZoneScoped;
+
+  bim::axmol::widget::animation_cache& cache =
+      *m_context.get_animation_cache();
+
+  for (const Json::Value& r : m_resources["animations"])
+    {
+      const std::string p = iscool::json::cast<std::string>(r);
+      ic_log(iscool::log::nature::info(), "loading",
+             "Loading animations from '{}'.", p);
+      cache.load(std::string_view(p));
+    }
+}
+
 void bim::axmol::app::loading_screen::load_shaders()
 {
   ZoneScoped;
@@ -227,6 +245,7 @@ void bim::axmol::app::loading_screen::one_loaded_texture()
       FrameMarkEnd(g_tracy_tag_load_textures);
 
       load_sprite_sheets();
+      load_animations();
       one_loaded_resource();
     }
 }
