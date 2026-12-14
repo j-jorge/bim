@@ -10,11 +10,6 @@ namespace ax
   class SpriteFrame;
 }
 
-namespace bim::game
-{
-  struct animation_state;
-}
-
 namespace bim::axmol::widget
 {
   struct animation
@@ -29,8 +24,5 @@ namespace bim::axmol::widget
 
     std::vector<frame> frames;
     std::chrono::milliseconds total_duration;
-
-    void apply(ax::Sprite& sprite,
-               const bim::game::animation_state& state) const;
   };
 }

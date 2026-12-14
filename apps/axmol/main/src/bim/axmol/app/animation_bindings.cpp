@@ -14,6 +14,42 @@
 #include <bim/game/context/smoke_animations.hpp>
 
 #include <bim/assert.hpp>
+#include <bim/assume.hpp>
+
+#include <axmol/2d/Sprite.h>
+
+static void apply_animation(ax::Sprite& sprite,
+                            const bim::axmol::widget::animation& animation,
+                            const bim::game::animation_state& state)
+{
+  bim_assume(animation.frames.size() > 0);
+
+  std::chrono::milliseconds t = state.elapsed_time;
+
+  if (t.count() < 0)
+    {
+      sprite.setOpacity(0);
+      return;
+    }
+
+  sprite.setOpacity(255);
+
+  if (animation.total_duration.count() > 0)
+    t = t % animation.total_duration;
+
+  const bim::axmol::widget::animation::frame* frame = &animation.frames.back();
+
+  for (std::size_t i = 1, n = animation.frames.size(); i != n; ++i)
+    if (animation.frames[i].display_date > t)
+      {
+        frame = &animation.frames[i - 1];
+        break;
+      }
+
+  sprite.setSpriteFrame(frame->sprite_frame);
+  sprite.setFlippedX(frame->flip_x);
+  sprite.setRotation(frame->angle);
+}
 
 bim::axmol::app::animation_bindings::animation_bindings(
     const bim::axmol::widget::animation_cache& animation_cache,
@@ -125,7 +161,7 @@ void bim::axmol::app::animation_bindings::apply_player(
           m_player_shield_animations.find(a.model);
 
       bim_assert(it != m_player_shield_animations.end());
-      it->second->apply(s, a);
+      apply_animation(s, *it->second, a);
       return;
     }
 
@@ -136,7 +172,7 @@ void bim::axmol::app::animation_bindings::apply(
     ax::Sprite& s, const bim::game::animation_state& a) const
 {
   bim_assert(m_animations.contains(a.model));
-  m_animations.find(a.model)->second->apply(s, a);
+  apply_animation(s, *m_animations.find(a.model)->second, a);
 }
 
 void bim::axmol::app::animation_bindings::apply(
@@ -147,5 +183,5 @@ void bim::axmol::app::animation_bindings::apply(
       m_flame_animations[(int)f.segment][(int)f.direction];
 
   bim_assert(animations.contains(a.model));
-  animations.find(a.model)->second->apply(s, a);
+  apply_animation(s, *animations.find(a.model)->second, a);
 }
