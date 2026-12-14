@@ -16,7 +16,6 @@ add_library(bim_axmol_widget
   main/src/bim/axmol/widget/set_node_parents.cpp
   main/src/bim/axmol/widget/shader_catalog.cpp
 
-  main/src/bim/axmol/widget/animation/animation.cpp
   main/src/bim/axmol/widget/animation/animation_cache.cpp
 
   main/src/bim/axmol/widget/factory/animation.cpp
@@ -55,7 +54,6 @@ target_link_libraries(
   bim_axmol_input
   bim_axmol_style
   bim_axmol_core
-  bim_game
   bim_core
   iscool_audio
   iscool_i18n
