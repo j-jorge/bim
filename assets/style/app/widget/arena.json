@@ -1,0 +1,125 @@
+{
+  "style": {
+    "arena-width-in-blocks": 13,
+
+    "widgets": [
+      {
+        "arena": [],
+        "fog": [],
+
+        "background": [
+          {
+            "widgets/sprite/frame": "texture/grass.png",
+            "width-in-tiles": 4,
+            "z-order": -100
+          }
+        ]
+
+      }
+    ],
+
+    "bounds": [
+      {
+        "arena": [
+          "layout/fill"
+        ],
+        "background": [
+          "layout/fill",
+          {
+            "reference": "arena"
+          }
+        ]
+      }
+    ],
+
+    "player": [
+      {
+        "anchor-point.x": 0.5,
+        "anchor-point.y": 0.33,
+        "frame": "sprites/player/1-walk-front-0-4.png"
+      }
+    ],
+
+    "arena-border.top/frame": "sprites/arena-border.png",
+
+    "arena-border.left": [
+      {
+        "frame": "sprites/arena-border.png",
+        "rotation": -90
+      }
+    ],
+
+    "arena-border.right": [
+      {
+        "frame": "sprites/arena-border.png",
+        "rotation": 90
+      }
+    ],
+
+    "arena-border.bottom": [
+      {
+        "frame": "sprites/arena-border.png",
+        "rotation": 180
+      }
+    ],
+
+    "arena-border.top-left/frame": "sprites/arena-corner.png",
+
+    "arena-border.top-right": [
+      {
+        "frame": "sprites/arena-corner.png",
+        "rotation": 90
+      }
+    ],
+
+    "arena-border.bottom-left": [
+      {
+        "frame": "sprites/arena-corner.png",
+        "rotation": -90
+      }
+    ],
+
+    "arena-border.bottom-right": [
+      {
+        "frame": "sprites/arena-corner.png",
+        "rotation": -180
+      }
+    ],
+
+    "fence.up/frame": "sprites/fence-up.png",
+    "fence.down/frame": "sprites/fence-down.png",
+    "fence.left/frame": "sprites/fence-left.png",
+    "fence.right/frame": "sprites/fence-right.png",
+
+    "bomb/frame": "sprites/bomb.png",
+    "static-wall/frame": "sprites/solid-wall.png",
+    "wall/frame": "sprites/solid-wall.png",
+
+    "falling-block/frame": "sprites/solid-wall.png",
+
+    "falling-block-shadow": [
+      {
+        "frame": "sprites/pixel.png",
+        "color": "black",
+        "opacity": 0.4
+      }
+    ],
+
+    "animation/frame": "sprites/pixel.png",
+    "flame/frame": "sprites/flame/center-5.png",
+
+    "power-up-bomb/frame": "sprites/power-up-bomb.png",
+    "power-up-flame/frame": "sprites/power-up-flame.png",
+    "power-up-shield/frame": "sprites/power-up-shield.png",
+    "power-up-invisibility/frame": "sprites/power-up-invisibility.png",
+
+    "fog-of-war/frame": "sprites/fog/00000000.png",
+
+    "roll-in-frame.0": "sprites/fog/roll-in-1.png",
+    "roll-in-frame.1": "sprites/fog/roll-in-2.png",
+    "roll-in-frame.2": "sprites/fog/roll-in-3.png",
+    "roll-in-frame.3": "sprites/fog/roll-in-4.png",
+    "roll-in-frame.4": "sprites/fog/roll-in-5.png",
+    "roll-in-frame.5": "sprites/fog/roll-in-6.png"
+  }
+}

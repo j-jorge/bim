@@ -47,20 +47,6 @@
       }
     ],
 
-    "fog_container": [
-      "layout/fill",
-      {
-        "reference": "arena"
-      }
-    ],
-
-    "background": [
-      "layout/fill",
-      {
-        "reference": "arena"
-      }
-    ],
-
     "control-panel.background": [
       {
         "anchor.x": 0.5,

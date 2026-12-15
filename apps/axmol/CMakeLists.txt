@@ -6,7 +6,6 @@ set(main_sources
   main/src/bim/axmol/app/application_event_listener.cpp
   main/src/bim/axmol/app/arena_display_config.cpp
   main/src/bim/axmol/app/bridge.cpp
-  main/src/bim/axmol/app/fog_display.cpp
   main/src/bim/axmol/app/game_feature_sprite_frame.cpp
   main/src/bim/axmol/app/loading_screen.cpp
   main/src/bim/axmol/app/main_scene.cpp
@@ -33,6 +32,7 @@ set(main_sources
 
   main/src/bim/axmol/app/task/main_task.cpp
 
+  main/src/bim/axmol/app/widget/arena.cpp
   main/src/bim/axmol/app/widget/game_feature_button.cpp
   main/src/bim/axmol/app/widget/feature_deck.cpp
   main/src/bim/axmol/app/widget/register_widgets.cpp
