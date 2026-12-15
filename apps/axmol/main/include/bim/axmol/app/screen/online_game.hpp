@@ -1,30 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 
-#include <bim/axmol/app/arena_display_config.hpp>
 #include <bim/axmol/input/observer/keyboard_gamepad_handle.hpp>
 #include <bim/axmol/input/tree.hpp>
 #include <bim/axmol/widget/declare_controls_struct.hpp>
 
-#include <bim/game/cell_edge_fwd.hpp>
-#include <bim/game/cell_neighborhood_fwd.hpp>
 #include <bim/game/per_player_array.hpp>
-
-#include <bim/bit_map.hpp>
 
 #include <iscool/context.hpp>
 #include <iscool/schedule/scoped_connection.hpp>
 #include <iscool/signals/declare_signal.hpp>
 
-#include <axmol/base/Types.h>
-
-#include <entt/entity/fwd.hpp>
-
-#include <boost/unordered/unordered_flat_map.hpp>
-
-#include <array>
 #include <chrono>
-#include <vector>
+#include <cstdint>
+#include <memory>
 
 namespace bim::axmol::widget
 {
@@ -36,10 +25,6 @@ namespace bim::game
   class contest;
   class contest_result;
   class context;
-  struct animation_state;
-  struct fractional_position_on_grid;
-  struct invisibility_state;
-  struct player;
 }
 
 namespace bim::net
@@ -48,18 +33,6 @@ namespace bim::net
   struct game_launch_event;
   class game_update_exchange;
   class session_handler;
-}
-
-namespace ax
-{
-  class Sprite;
-
-  namespace backend
-  {
-    class Program;
-    class ProgramState;
-    struct UniformLocation;
-  }
 }
 
 namespace iscool::net
@@ -86,7 +59,6 @@ namespace bim::axmol::app
 {
   class animation_bindings;
   class application_event_dispatcher;
-  class fog_display;
 
   class online_game
   {
@@ -120,55 +92,21 @@ namespace bim::axmol::app
     void closing();
 
   private:
-    struct fence;
-
-  private:
-    void create_power_up_shader(std::vector<ax::Sprite*>& sprites,
-                                ax::backend::Program& p);
     void configure_direction_pad();
 
     void schedule_tick();
     void tick();
 
-    void update_shader_time(std::chrono::nanoseconds now) const;
-
-    template <typename T>
-    void resize_to_block_width(const std::vector<T*>& nodes) const;
-    template <typename T>
-    void resize_to_block_width(std::span<T* const> nodes) const;
-
     void apply_inputs();
-
-    void reset_z_order();
     void refresh_display();
-    void display_static_walls();
-    void display_walls();
-    void display_fences(bim::game::cell_edge mask);
-    void display_falling_blocks();
-    template <typename Layer>
-    void display_animations();
-    void display_players();
-    void display_player(bool local_still_alive, entt::entity e,
-                        const bim::game::player& player,
-                        const bim::game::fractional_position_on_grid& p,
-                        const bim::game::animation_state& a);
-    void display_bombs();
-    void display_flames();
-    template <typename T>
-    void display_power_ups(const std::vector<ax::Sprite*>& assets);
+
     void display_main_timer();
-
-    void display_at(std::size_t arena_y, ax::Node& node,
-                    const ax::Vec2& position);
-
-    ax::Vec2 grid_position_to_displayed_block_center(float x, float y) const;
-    ax::Vec2 grid_position_to_display(float x, float y) const;
 
     void stop();
 
   private:
     bim::axmol::input::tree m_inputs;
-    bim_declare_controls_struct(controls, m_controls, 8);
+    bim_declare_controls_struct(controls, m_controls, 7);
     bim::axmol::input::keyboard_gamepad_handle m_keyboard_gamepad;
 
     const iscool::style::declaration& m_style_pad_on_the_left;
@@ -186,46 +124,9 @@ namespace bim::axmol::app
     std::unique_ptr<bim::net::game_update_exchange> m_update_exchange;
     std::unique_ptr<bim::net::contest_runner> m_contest_runner;
 
-    std::vector<ax::Sprite*> m_players;
-    std::vector<ax::backend::ProgramState*> m_player_program;
-    std::array<std::vector<ax::Sprite*>,
-               bim::game::cell_neighborhood_layout_count>
-        m_static_walls;
-
-    std::vector<fence> m_fences;
-    bim::bit_map<bim::game::cell_edge, std::vector<ax::Sprite*>,
-                 bim::game::cell_edge_count>
-        m_fence_assets;
-
-    std::vector<ax::Sprite*> m_animation_sprites;
-    std::size_t m_animation_sprite_index;
-
-    std::vector<ax::Sprite*> m_walls;
-    std::vector<ax::Sprite*> m_falling_blocks;
-    std::vector<ax::Sprite*> m_falling_blocks_shadows;
-    std::vector<ax::Sprite*> m_bombs;
-    std::vector<ax::Sprite*> m_flames;
-    std::vector<ax::Sprite*> m_bomb_power_ups;
-    std::vector<ax::Sprite*> m_flame_power_ups;
-    std::vector<ax::Sprite*> m_invisibility_power_ups;
-    std::vector<ax::Sprite*> m_shield_power_ups;
-
-    std::vector<ax::backend::ProgramState*> m_shader_programs;
-    std::vector<ax::backend::UniformLocation> m_time_uniform;
-    std::chrono::nanoseconds m_game_start_date;
-
-    std::unique_ptr<fog_display> m_fog;
-
-    std::vector<int> m_z_order;
-
-    const float m_arena_width_in_blocks;
-    arena_display_config m_display_config;
-
     std::uint8_t m_local_player_index;
 
     bool m_bomb_drop_requested;
     bool m_use_stick;
-
-    bim::axmol::widget::named_node_group m_nodes;
   };
 }

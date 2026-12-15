@@ -43,7 +43,6 @@ set(application_style_files
 
   app/screen/online-game/control-panel-decorum.json
   app/screen/online-game/control-panel-edging.json
-  app/screen/online-game/fog-display.json
 
   app/screen/part/feature-deck.json
   app/screen/part/feature-deck-bounds.json
@@ -64,6 +63,7 @@ set(application_style_files
   app/screen/shop/price-button.json
   app/screen/shop/price-button-bounds.json
 
+  app/widget/arena.json
   app/widget/feature-deck.json
   app/widget/feature-deck-bounds-base.json
   app/widget/feature-deck-slot.json
