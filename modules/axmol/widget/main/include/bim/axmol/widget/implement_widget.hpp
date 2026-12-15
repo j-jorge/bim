@@ -11,7 +11,7 @@ namespace iscool::style
 }
 
 /**
- * Implement the wigdet::create function with the signature required by the
+ * Implement the widget::create function with the signature required by the
  * widget factory, and implement the widget factory for the given widget.
  */
 #define bim_implement_widget(type)                                            \
