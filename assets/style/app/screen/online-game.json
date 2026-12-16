@@ -133,20 +133,6 @@
           }
         ],
 
-        "bim": [
-          "font/fancy-regular",
-          {
-            "font.substitutable": false,
-            "instantiate": "ax::Label",
-            "anchor-point.x": 0,
-            "anchor-point.y": 1,
-            "font.size": 60,
-            "font.color": "desert-storm",
-            "text": "BIM!",
-            "visible": false
-          }
-        ],
-
         "peephole": [
           {
             "widgets/sprite": [
