@@ -49,6 +49,7 @@ namespace bim
   {
     class contest_result;
     class context;
+    struct contest_fingerprint;
   }
 }
 
@@ -89,6 +90,7 @@ namespace bim::axmol::app
 {
   class animation_bindings;
   class application_event_dispatcher;
+  class bot_game;
   class end_game;
   class game_features;
   class lobby;
@@ -149,6 +151,10 @@ namespace bim::axmol::app
     void animate_matchmaking_to_game(const bim::net::game_launch_event& event);
     void animate_matchmaking_to_lobby();
 
+    void animate_lobby_to_bot_game(
+        const bim::game::contest_fingerprint& fingerprint);
+    void animate_bot_game_to_lobby();
+
     void animate_game_to_end_game(const bim::game::contest_result& result);
     void animate_end_game_to_lobby();
     void animate_end_game_to_matchmaking();
@@ -166,6 +172,9 @@ namespace bim::axmol::app
 
     void display_matchmaking();
     void matchmaking_displayed();
+
+    void display_bot_game(const bim::game::contest_fingerprint& fingerprint);
+    void bot_game_displayed();
 
     void display_online_game(const bim::net::game_launch_event& event);
     void online_game_displayed();
@@ -191,10 +200,11 @@ namespace bim::axmol::app
     bim::axmol::input::tree m_inputs;
     ax::Node* m_active_view;
 
-    bim_declare_controls_struct(controls, m_controls, 6);
+    bim_declare_controls_struct(controls, m_controls, 7);
 
     std::unique_ptr<lobby> m_lobby;
     std::unique_ptr<matchmaking> m_matchmaking;
+    std::unique_ptr<bot_game> m_bot_game;
     std::unique_ptr<online_game> m_online_game;
     std::unique_ptr<end_game> m_end_game;
     std::unique_ptr<game_features> m_game_features;

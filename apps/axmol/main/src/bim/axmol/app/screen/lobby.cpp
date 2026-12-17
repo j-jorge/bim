@@ -50,6 +50,7 @@
 #include <bim/axmol/widget/implement_controls_struct.hpp>
 
 IMPLEMENT_SIGNAL(bim::axmol::app::lobby, play, m_play);
+IMPLEMENT_SIGNAL(bim::axmol::app::lobby, bot_game, m_bot_game);
 IMPLEMENT_SIGNAL(bim::axmol::app::lobby, game_features, m_game_features);
 IMPLEMENT_SIGNAL(bim::axmol::app::lobby, shop, m_shop);
 IMPLEMENT_SIGNAL(bim::axmol::app::lobby, reset, m_reset);
@@ -97,6 +98,12 @@ bim::axmol::app::lobby::lobby(const context& context,
 
   if (m_context.get_enable_debug())
     enable_debug();
+
+  m_debug->connect_to_bot_game(
+      [this](const bim::game::contest_fingerprint& fingerprint)
+        {
+          m_bot_game(fingerprint);
+        });
 
   m_inputs.push_back(m_wallet->input_node());
   m_wallet->connect_to_clicked(

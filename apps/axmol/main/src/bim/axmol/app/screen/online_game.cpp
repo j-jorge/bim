@@ -13,6 +13,7 @@
 #include <bim/axmol/widget/ui/soft_pad.hpp>
 #include <bim/axmol/widget/ui/soft_stick.hpp>
 
+#include <bim/app/main_timer_display_string.hpp>
 #include <bim/app/preference/controls.hpp>
 
 #include <bim/net/contest_runner.hpp>
@@ -20,10 +21,8 @@
 #include <bim/net/exchange/game_update_exchange.hpp>
 #include <bim/net/session_handler.hpp>
 
-#include <bim/game/component/game_timer.hpp>
 #include <bim/game/component/player_action_queue.hpp>
 #include <bim/game/component/player_movement.hpp>
-#include <bim/game/component/timer.hpp>
 #include <bim/game/contest.hpp>
 #include <bim/game/player_action.hpp>
 
@@ -53,8 +52,6 @@
 #include <axmol/base/Director.h>
 
 #include <entt/entity/registry.hpp>
-
-#include <fmt/format.h>
 
 IMPLEMENT_SIGNAL(bim::axmol::app::online_game, game_over, m_game_over)
 
@@ -348,21 +345,8 @@ void bim::axmol::app::online_game::display_main_timer()
 {
   ZoneScoped;
 
-  const entt::registry& registry = m_contest->registry();
-
-  registry.view<bim::game::timer, bim::game::game_timer>().each(
-      [this](const bim::game::timer& t) -> void
-        {
-          const int duration_in_second =
-              std::chrono::duration_cast<std::chrono::seconds>(t.duration)
-                  .count();
-
-          const int seconds = duration_in_second % 60;
-          const int minutes = duration_in_second / 60;
-
-          m_controls->timer->setString(
-              fmt::format("{:02}:{:02}", minutes, seconds));
-        });
+  m_controls->timer->setString(
+      bim::app::main_timer_display_string(m_contest->registry()));
 }
 
 void bim::axmol::app::online_game::stop()

@@ -4,6 +4,7 @@
 #include <bim/axmol/app/application_event_dispatcher.hpp>
 #include <bim/axmol/app/main_scene.hpp>
 #include <bim/axmol/app/popup/message.hpp>
+#include <bim/axmol/app/screen/bot_game.hpp>
 #include <bim/axmol/app/screen/end_game.hpp>
 #include <bim/axmol/app/screen/game_features.hpp>
 #include <bim/axmol/app/screen/lobby.hpp>
@@ -41,10 +42,11 @@
 #define x_widget_controls                                                     \
   x_widget(ax::ClippingRectangleNode, lobby)                                  \
       x_widget(ax::ClippingRectangleNode, matchmaking)                        \
-          x_widget(ax::ClippingRectangleNode, online_game)                    \
-              x_widget(ax::ClippingRectangleNode, end_game)                   \
-                  x_widget(ax::ClippingRectangleNode, game_features)          \
-                      x_widget(ax::ClippingRectangleNode, shop)
+          x_widget(ax::ClippingRectangleNode, bot_game)                       \
+              x_widget(ax::ClippingRectangleNode, online_game)                \
+                  x_widget(ax::ClippingRectangleNode, end_game)               \
+                      x_widget(ax::ClippingRectangleNode, game_features)      \
+                          x_widget(ax::ClippingRectangleNode, shop)
 #include <bim/axmol/widget/implement_controls_struct.hpp>
 
 #include <iscool/system/keep_screen_on.hpp>
@@ -79,6 +81,8 @@ bim::axmol::app::screen_wheel::screen_wheel(
 {
   m_main_container->setName("screen-wheel");
 
+  m_bot_game = std::make_unique<bot_game>(m_context,
+                                          *style.get_declaration("bot-game"));
   m_online_game = std::make_unique<online_game>(
       m_context, *style.get_declaration("online-game"));
 
@@ -98,6 +102,10 @@ bim::axmol::app::screen_wheel::screen_wheel(
             "matchmaking-bounds");
   m_matchmaking->attached();
   m_controls->matchmaking->removeFromParent();
+
+  map_nodes(*m_controls->bot_game, m_bot_game->nodes(), style,
+            "bot-game-bounds");
+  m_controls->bot_game->removeFromParent();
 
   map_nodes(*m_controls->online_game, m_online_game->nodes(), style,
             "online-game-bounds");
@@ -131,6 +139,12 @@ bim::axmol::app::screen_wheel::screen_wheel(
           m_reset();
         });
 
+  m_lobby->connect_to_bot_game(
+      [this](const bim::game::contest_fingerprint& fingerprint) -> void
+        {
+          animate_lobby_to_bot_game(fingerprint);
+        });
+
   m_session_handler_connection =
       m_context.get_session_handler()->connect_to_connected(
           [this]()
@@ -147,6 +161,7 @@ bim::axmol::app::screen_wheel::screen_wheel(
   m_controls->lobby->setClippingRegion(clipping_region);
   m_controls->shop->setClippingRegion(clipping_region);
   m_controls->matchmaking->setClippingRegion(clipping_region);
+  m_controls->bot_game->setClippingRegion(clipping_region);
   m_controls->online_game->setClippingRegion(clipping_region);
   m_controls->end_game->setClippingRegion(clipping_region);
   m_controls->game_features->setClippingRegion(clipping_region);
@@ -196,6 +211,12 @@ void bim::axmol::app::screen_wheel::wire_permanent_connections()
       [this]()
         {
           animate_matchmaking_to_lobby();
+        });
+
+  m_bot_game->connect_to_back(
+      [this]()
+        {
+          animate_bot_game_to_lobby();
         });
 
   m_online_game->connect_to_game_over(
@@ -265,6 +286,7 @@ void bim::axmol::app::screen_wheel::configure_screen_transitions()
   const ax::Node* const game_features = m_controls->game_features;
   const ax::Node* const shop = m_controls->shop;
   const ax::Node* const matchmaking = m_controls->matchmaking;
+  const ax::Node* const bot_game = m_controls->bot_game;
   const ax::Node* const online_game = m_controls->online_game;
   const ax::Node* const end_game = m_controls->end_game;
 
@@ -272,6 +294,7 @@ void bim::axmol::app::screen_wheel::configure_screen_transitions()
   m_screen_index[shop] = m_screen_index.size();
   m_screen_index[game_features] = m_screen_index.size();
   m_screen_index[matchmaking] = m_screen_index.size();
+  m_screen_index[bot_game] = m_screen_index.size();
   m_screen_index[online_game] = m_screen_index.size();
   m_screen_index[end_game] = m_screen_index.size();
 
@@ -281,6 +304,7 @@ void bim::axmol::app::screen_wheel::configure_screen_transitions()
       &screen_wheel::game_features_displayed;
   m_displayed[m_screen_index[matchmaking]] =
       &screen_wheel::matchmaking_displayed;
+  m_displayed[m_screen_index[bot_game]] = &screen_wheel::bot_game_displayed;
   m_displayed[m_screen_index[online_game]] =
       &screen_wheel::online_game_displayed;
   m_displayed[m_screen_index[end_game]] = &screen_wheel::end_game_displayed;
@@ -300,6 +324,8 @@ void bim::axmol::app::screen_wheel::configure_screen_transitions()
   set_screen_direction(lobby, shop, -1, 0);
   set_screen_direction(lobby, game_features, -1, 0);
   set_screen_direction(lobby, matchmaking, 1, 0);
+  set_screen_direction(lobby, bot_game, 1, 0);
+  set_screen_direction(bot_game, lobby, -1, 0);
   set_screen_direction(game_features, shop, -1, 0);
   set_screen_direction(matchmaking, online_game, 0, 1);
   set_screen_direction(online_game, lobby, 0, -1);
@@ -368,6 +394,22 @@ void bim::axmol::app::screen_wheel::animate_matchmaking_to_lobby()
 
   m_inputs.erase(m_matchmaking->input_node());
   m_matchmaking->closing();
+  display_lobby();
+}
+
+void bim::axmol::app::screen_wheel::animate_lobby_to_bot_game(
+    const bim::game::contest_fingerprint& fingerprint)
+{
+  m_inputs.erase(m_lobby->input_node());
+
+  m_lobby->closing();
+  display_bot_game(fingerprint);
+}
+
+void bim::axmol::app::screen_wheel::animate_bot_game_to_lobby()
+{
+  m_inputs.erase(m_bot_game->input_node());
+  m_bot_game->closing();
   display_lobby();
 }
 
@@ -480,6 +522,19 @@ void bim::axmol::app::screen_wheel::matchmaking_displayed()
   m_inputs.push_back(m_matchmaking->input_node());
   m_matchmaking->displayed();
   m_context.get_event_dispatcher()->dispatch("matchmaking-ready");
+}
+
+void bim::axmol::app::screen_wheel::display_bot_game(
+    const bim::game::contest_fingerprint& fingerprint)
+{
+  m_bot_game->displaying(fingerprint);
+  switch_view(*m_controls->bot_game);
+}
+
+void bim::axmol::app::screen_wheel::bot_game_displayed()
+{
+  m_inputs.push_back(m_bot_game->input_node());
+  m_bot_game->displayed();
 }
 
 void bim::axmol::app::screen_wheel::display_online_game(

@@ -21,6 +21,11 @@ namespace bim::business
   class request_headers;
 }
 
+namespace bim::game
+{
+  struct contest_fingerprint;
+}
+
 namespace bim::net
 {
   class hello_exchange;
@@ -81,6 +86,8 @@ namespace bim::axmol::app
   class lobby
   {
     DECLARE_VOID_SIGNAL(play, m_play)
+    DECLARE_SIGNAL(void(const bim::game::contest_fingerprint&), bot_game,
+                   m_bot_game)
     DECLARE_VOID_SIGNAL(game_features, m_game_features)
     DECLARE_SIGNAL(void(shop_intent), shop, m_shop)
     DECLARE_VOID_SIGNAL(reset, m_reset)

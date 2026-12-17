@@ -23,6 +23,7 @@ set(main_sources
   main/src/bim/axmol/app/popup/popup.cpp
   main/src/bim/axmol/app/popup/settings_popup.cpp
 
+  main/src/bim/axmol/app/screen/bot_game.cpp
   main/src/bim/axmol/app/screen/end_game.cpp
   main/src/bim/axmol/app/screen/game_features.cpp
   main/src/bim/axmol/app/screen/lobby.cpp

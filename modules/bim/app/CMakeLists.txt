@@ -1,6 +1,7 @@
 set(main_sources
   main/src/bim/app/config.cpp
   main/src/bim/app/device_id.cpp
+  main/src/bim/app/main_timer_display_string.cpp
   main/src/bim/app/random_bot_name.cpp
   main/src/bim/app/shop_service.cpp
   main/src/bim/app/user_profile_cache.cpp
@@ -70,6 +71,7 @@ target_link_libraries(bim_app
   iscool_i18n
   iscool_preferences
   iscool_system
+  fmt::fmt
 )
 
 if (NOT BIM_BUILD_TESTS)

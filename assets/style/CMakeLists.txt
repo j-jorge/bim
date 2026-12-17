@@ -13,6 +13,8 @@ set(application_style_files
 
   app/screen-wheel.json
   app/screen/bomb-button.json
+  app/screen/bot-game.json
+  app/screen/bot-game-bounds.json
   app/screen/directional-pad.json
   app/screen/end-game.json
   app/screen/end-game-bounds.json
