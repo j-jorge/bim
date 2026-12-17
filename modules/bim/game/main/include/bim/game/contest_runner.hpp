@@ -11,9 +11,16 @@ namespace bim::game
   class contest_runner
   {
   public:
+    struct run_result
+    {
+      contest_result game_result;
+      bool needs_more;
+    };
+
+  public:
     explicit contest_runner(contest& contest);
 
-    contest_result run(std::chrono::nanoseconds elapsed_wall_time);
+    run_result run(std::chrono::nanoseconds elapsed_wall_time);
 
   private:
     contest& m_contest;
