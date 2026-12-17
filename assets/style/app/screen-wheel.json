@@ -11,6 +11,7 @@
       {
         "lobby": [],
         "matchmaking": [],
+        "bot_game": [],
         "online_game": [],
         "end_game": [],
         "game_features": [],
@@ -30,6 +31,13 @@
     ],
     "matchmaking-bounds": [
       "app/screen/matchmaking-bounds"
+    ],
+
+    "bot-game": [
+      "app/screen/bot-game"
+    ],
+    "bot-game-bounds": [
+      "app/screen/bot-game-bounds"
     ],
 
     "online-game": [
@@ -66,6 +74,9 @@
           "layout/fill"
         ],
         "matchmaking": [
+          "layout/fill"
+        ],
+        "bot_game": [
           "layout/fill"
         ],
         "online_game": [

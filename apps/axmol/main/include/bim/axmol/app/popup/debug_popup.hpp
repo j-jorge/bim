@@ -6,9 +6,11 @@
 #include <bim/axmol/input/observer/single_key_observer_handle.hpp>
 #include <bim/axmol/input/tree.hpp>
 
+#include <bim/game/contest_fingerprint.hpp>
 #include <bim/game/feature_flags_fwd.hpp>
 
 #include <iscool/context.hpp>
+#include <iscool/signals/declare_signal.hpp>
 
 #include <memory>
 
@@ -45,6 +47,9 @@ namespace bim::axmol::app
 
   class debug_popup
   {
+    DECLARE_SIGNAL(void(const bim::game::contest_fingerprint&), bot_game,
+                   m_bot_game)
+
     ic_declare_context(
         m_context,
         ic_context_declare_parent_properties(                              //
@@ -95,5 +100,7 @@ namespace bim::axmol::app
 
     bim::axmol::input::single_key_observer_handle m_escape;
     bim::axmol::input::tree m_inputs;
+
+    bim::game::contest_fingerprint m_bot_game_fingerprint;
   };
 }

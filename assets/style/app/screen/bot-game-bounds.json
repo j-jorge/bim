@@ -1,0 +1,29 @@
+{
+  "style": {
+    "arena": [
+      {
+        "anchor.x": 0.5,
+        "anchor.y": 1,
+        "anchor.reference.x": 0.5,
+        "anchor.reference.y": 0.98,
+        "height.percents": 69,
+        "width-ratio": 0.866,
+        "width.max-percents": 100
+      }
+    ],
+
+    "timer": [
+      {
+        "reference": "arena",
+        "anchor.x": 0.5,
+        "anchor.y": 1,
+        "anchor.reference.x": 0.5,
+        "anchor.reference.y": -0.01
+      }
+    ],
+
+    "back_button": [
+      "layout/back-button"
+    ]
+  }
+}

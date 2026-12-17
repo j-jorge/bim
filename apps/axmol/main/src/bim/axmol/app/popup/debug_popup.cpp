@@ -24,16 +24,23 @@
 #include <bim/app/analytics/coins_transaction.hpp>
 #include <bim/app/preference/date_of_next_version_update_message.hpp>
 
-#include <bim/game/feature_flags.hpp>
-
 #include <bim/net/session_handler.hpp>
 
+#include <bim/game/constant/default_arena_size.hpp>
+#include <bim/game/constant/default_crate_probability.hpp>
+#include <bim/game/constant/max_player_count.hpp>
+#include <bim/game/feature_flags.hpp>
+#include <bim/game/feature_flags_string.hpp>
+
 #include <iscool/preferences/local_preferences.hpp>
+#include <iscool/signals/implement_signal.hpp>
 #include <iscool/system/language_name.hpp>
 #include <iscool/time/now.hpp>
 
 #include <axmol/2d/Label.h>
 #include <axmol/base/Director.h>
+
+#include <fmt/format.h>
 
 namespace
 {
@@ -72,6 +79,8 @@ namespace
 #include <bim/axmol/widget/implement_controls_struct.hpp>
 }
 
+IMPLEMENT_SIGNAL(bim::axmol::app::debug_popup, bot_game, m_bot_game);
+
 bim::axmol::app::debug_popup::debug_popup(
     const context& context, const iscool::style::declaration& style)
   : m_context(context)
@@ -89,6 +98,13 @@ bim::axmol::app::debug_popup::debug_popup(
   , m_button_item_bounds(*style.get_declaration("button-item-bounds"))
   , m_popup(new popup(context, *style.get_declaration("popup")))
   , m_escape(ax::EventKeyboard::KeyCode::KEY_BACK)
+  , m_bot_game_fingerprint{ .seed = 0,
+                            .features = {},
+                            .player_count = 2,
+                            .crate_probability =
+                                bim::game::g_default_crate_probability,
+                            .arena_width = bim::game::g_default_arena_width,
+                            .arena_height = bim::game::g_default_arena_height }
 {
   m_controls->close_button->connect_to_clicked(
       [this]()
@@ -112,6 +128,28 @@ void bim::axmol::app::debug_popup::show()
   m_inputs.push_back(m_controls->close_button->input_node());
   m_inputs.push_back(m_controls->list->input_node());
   m_inputs.push_back(m_escape);
+
+  {
+    add_title("DEMO");
+    for (const bim::game::feature_flags f :
+         bim::game::g_all_game_feature_flags)
+      add_toggle_item(bim::game::to_simple_string(f),
+                      !!(m_bot_game_fingerprint.features & f),
+                      [this, f]() -> bool
+                        {
+                          m_bot_game_fingerprint.features ^= f;
+                          return !!(m_bot_game_fingerprint.features & f);
+                        });
+
+    for (int i = 2; i <= bim::game::g_max_player_count; ++i)
+      add_button_item(fmt::format("Start demo, {} players", i),
+                      [this, i]() -> void
+                        {
+                          m_popup->hide();
+                          m_bot_game_fingerprint.player_count = i;
+                          m_bot_game(m_bot_game_fingerprint);
+                        });
+  }
 
   add_title("PREFERENCES");
   iscool::preferences::local_preferences& preferences =
