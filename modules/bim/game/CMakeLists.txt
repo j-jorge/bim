@@ -7,7 +7,6 @@ add_library(bim_game
   main/src/bim/game/check_game_over.cpp
   main/src/bim/game/contest.cpp
   main/src/bim/game/contest_result.cpp
-  main/src/bim/game/contest_runner.cpp
   main/src/bim/game/contest_timeline.cpp
   main/src/bim/game/contest_timeline_writer.cpp
   main/src/bim/game/dump_arena.cpp
