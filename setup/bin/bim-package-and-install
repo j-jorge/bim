@@ -12,6 +12,14 @@ flavor="$4"
 
 shift 4
 
+if grep --files-with-matches --fixed-strings --recursive \
+        "$install_dir" "$install_dir"
+then
+    echo "--"
+    echo "Those files contain the installation path, they are not relocatable."
+    exit 1
+fi
+
 publish_args=("--disable-remote"
               "--root" "$install_dir"
               "--name" "$name"
