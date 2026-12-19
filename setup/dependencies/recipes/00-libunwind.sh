@@ -6,7 +6,7 @@ set -euo pipefail
 
 : "${libunwind_repository:=https://github.com/j-jorge/libunwind}"
 : "${libunwind_version:=1.8.3}"
-package_revision=6
+package_revision=7
 version="$libunwind_version"-"$package_revision"
 build_type=release
 
@@ -26,6 +26,16 @@ mkdir --parents "$build_dir"
 cd "$build_dir"
 
 autoreconf --install "$source_dir"
+
+# The .pc files set the prefix to the full installation path, making
+# the installation not relocatable. Replace that with a relative path,
+# assuming an installation of the .pc files in
+# "$install_dir"/lib/pkgconfig/.
+#
+# shellcheck disable=SC2016
+find "$source_dir"/src \
+     -name '*.pc.in' \
+     -exec sed -i 's:^prefix=@prefix@:prefix=${pcfiledir}/../..:' {} +
 
 "$source_dir"/configure \
              --disable-aix-soname \
@@ -50,7 +60,7 @@ autoreconf --install "$source_dir"
 
 make -j "$(nproc)" install
 
- rm --force --recursive \
+rm --force --recursive \
     "${install_dir:?}"/libexec \
     "${install_dir:?}"/lib/*-* \
     "${install_dir:?}"/lib/*-* \
