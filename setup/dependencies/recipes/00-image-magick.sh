@@ -4,7 +4,7 @@ set -euo pipefail
 
 : "${image_magick_repository:=https://github.com/ImageMagick/ImageMagick/}"
 : "${image_magick_version:=7.1.2-13}"
-package_revision=1
+package_revision=2
 version="$image_magick_version"-"$package_revision"
 build_type=release
 
@@ -26,6 +26,7 @@ cd "$build_dir"
 "$source_dir"/configure \
              --disable-dependency-tracking \
              --disable-docs \
+             --disable-installed \
              --disable-openmp \
              --disable-shared \
              --disable-static \
@@ -55,6 +56,12 @@ cd "$build_dir"
              --without-xml \
              --without-zip \
              --without-zstd
+
+# Hard-coded installation path makes the build not relocatable.
+sed "s:$install_dir:install_dir:" -i \
+     config/config.h \
+     MagickCore/magick-baseconfig.h \
+     MagickCore/version.h
 
 make -j "$(nproc)" install
 
