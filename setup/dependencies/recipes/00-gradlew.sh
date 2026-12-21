@@ -10,7 +10,7 @@ set -euo pipefail
 [[ "$bim_target_platform" == "android" ]] || exit 0
 
 gradlew_version=9.6.0
-package_revision=1
+package_revision=2
 version="$gradlew_version"-"$package_revision"
 build_type=release
 
@@ -35,5 +35,6 @@ rm gradlew.bat
 mkdir "$install_dir"/bin
 
 ln -s "$(relative-path "$install_dir"/bin ./gradlew)" "$install_dir"/bin/
+rm --force --recursive "$install_dir"/var/gradlew/.gradle
 
 bim-package-and-install "$install_dir" gradlew "$version" "$build_type"
