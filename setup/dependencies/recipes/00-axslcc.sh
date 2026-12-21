@@ -5,7 +5,7 @@ set -euo pipefail
 : "${bim_packages_root:-}"
 
 axslcc_version=1.9.6
-package_revision=2
+package_revision=3
 version="$axslcc_version"-"$package_revision"
 build_type=release
 
@@ -18,6 +18,7 @@ archive_url="https://github.com/axmolengine/axslcc/releases/download/v${axslcc_v
 source_dir="$bim_packages_root"/axslcc/source
 install_dir="$bim_packages_root"/axslcc/install-"$build_type"
 
+rm --force --recursive "$install_dir"
 mkdir --parents "$source_dir" "$install_dir"
 
 cd "$source_dir"

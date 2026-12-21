@@ -10,7 +10,7 @@ set -euo pipefail
 [[ "$bim_target_platform" == "android" ]] || exit 0
 
 gradlew_version=9.6.0
-package_revision=2
+package_revision=3
 version="$gradlew_version"-"$package_revision"
 build_type=release
 

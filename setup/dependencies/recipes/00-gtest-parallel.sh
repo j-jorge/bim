@@ -4,7 +4,7 @@ set -euo pipefail
 
 : "${gtest_parallel_repository:=https://github.com/google/gtest-parallel.git/}"
 : "${gtest_parallel_version:=cd488bdedc1d2cffb98201a17afc1b298b0b90f1}"
-package_revision=1
+package_revision=2
 package_version="$gtest_parallel_version"-"$package_revision"
 build_type=release
 
