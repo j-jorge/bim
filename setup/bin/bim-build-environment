@@ -1,0 +1,15 @@
+#!/bin/bash
+
+set -euo pipefail
+
+: "${bim_package_install_platform:-}"
+: "${bim_host_prefix:-}"
+
+if [[ "$bim_package_install_platform" = android ]]
+then
+    cxx="$(bim-android-config --prefix "$bim_host_prefix" --c++-compiler)"
+else
+    cxx="c++"
+fi
+
+"$cxx" --version | sha256sum | awk '{print $1}'

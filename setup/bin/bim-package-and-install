@@ -4,6 +4,7 @@ set -euo pipefail
 
 : "${bim_package_install_platform:-}"
 : "${bim_package_install_prefix:-}"
+: "${bim_build_environment:-}"
 
 install_dir="$1"
 name="$2"
@@ -27,7 +28,8 @@ publish_args=("--disable-remote"
               "--name" "$name"
               "--version" "$version"
               "--flavor" "$flavor"
-              "--platform" "$bim_package_install_platform")
+              "--platform" "$bim_package_install_platform"
+              "--environment-id" "$bim_build_environment")
 
 for d in "$@"
 do

@@ -15,3 +15,4 @@ paco-install --disable-remote \
              --prefix "$bim_package_install_prefix" \
              --flavor "$flavor" \
              --platform "$bim_package_install_platform"
+

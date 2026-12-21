@@ -48,6 +48,10 @@ do
                          | head -n 1)"
             basename "$path"
             ;;
+        --c++-compiler)
+            find "$(ndk_root "$android_root")" -name clang++ \
+                | head -n 1
+            ;;
         --gradle-plugin-version)
             echo 9.5.0
             ;;

@@ -211,7 +211,7 @@ fi
 
 : "${shell_utils_commit=bfaa4403e50ae92829c6054a2e9146fee6d8c57f}"
 : "${shell_utils_repository:=https://github.com/j-jorge/shell-utils}"
-: "${paco_commit=103721bb368722ead1815a84e9ebe3949f4fffc0}"
+: "${paco_commit=9163bb1d378a3828365a425b84d573233cd0e447}"
 : "${paco_repository:=https://github.com/j-jorge/cpp-package-manager}"
 
 set_up_host_prefix()
@@ -278,6 +278,13 @@ install_dependencies()
     export bim_packages_root="$backroom"/packages
     export bim_target_platform="$target_platform"
     export bim_product_mode="$product_mode"
+
+    local bim_build_environment
+    bim_build_environment="$("$script_dir"/setup/bin/bim-build-environment)"
+    export bim_build_environment
+
+    paco-init --prefix "$bim_package_install_prefix" \
+              --environment-id "$bim_build_environment"
 
     grep --invert-match "^#" "$4" \
         | while read -r script
